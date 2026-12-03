@@ -8,7 +8,8 @@ import sys, wave
 import numpy as np
 
 SR = 48000
-DUR = 22.0
+DUR = 22.5
+START = 2.0  # film starts at 2.0 on this timeline; the first 2 s are trimmed
 N = int(SR * DUR)
 rng = np.random.default_rng(11)
 L = np.zeros(N, np.float32)
@@ -243,15 +244,9 @@ def sub_drone(t0, t1, m=26, gain=1.0):
 
 
 # ------------------------------------------------------------------ arrangement
-# intro 0-2
-sub_drone(0.0, 2.05, 26, 0.35)
-pad(0.0, 2.1, [62, 65, 69, 74], 0.25)
-riser(0.2, 2.0, 0.55)
-whoosh(2.0, "zoom", 0.7)
-for n in range(9):  # PRECISION letters
-    tick(0.35 + n * 0.05, 0.12, 2600 + n * 90)
-for k in range(4):  # HUD bleeps
-    tick(0.15 + k * 0.12, 0.08, 5200)
+# opening: soft sub hit as the first shot fades in (no intro)
+kick(0.55, 2.0, big=True)
+sub_drone(2.0, 4.0, 26, 0.3)
 
 # progression: Dm  Bb  F  C  (2 s each from 2.0)
 CHORDS = [[50, 57, 62, 65], [46, 53, 58, 62], [41, 53, 57, 60], [48, 55, 60, 64]]
@@ -299,10 +294,10 @@ for b in range(int((18.0 - 2.0) / BEAT)):
         hat(t0 + h * BEAT / 2 + BEAT / 4, 0.12 if h else 0.09)
 
 # builds
-riser(9.3, 10.35, 0.6)
+riser(9.3, 10.35, 0.35)
 for i in range(16):
     snare(9.5 + i * (0.85 / 16) * (1 - i / 40), 0.12 + 0.3 * i / 16)
-riser(15.6, 17.85, 0.75)
+riser(15.6, 17.85, 0.45)
 for i in range(24):
     tt0 = 16.3 + 1.5 * (1 - (1 - i / 24) ** 1.4)
     snare(tt0, 0.1 + 0.35 * i / 24)
@@ -312,26 +307,24 @@ for i in range(24):
 # cut sound design
 for c in CUTS:
     k = CUT_TYPE[c]
-    if k == "impact":
-        boom(c, 1.0 if c != 18.0 else 1.25)
-        whoosh(c, "zoom", 0.6)
-    else:
-        whoosh(c, k, 0.8)
+    if k == "impact":  # no whooshes: only the two big story hits
+        boom(c, 0.85 if c != 18.0 else 1.0)
 metal_clang(5.5, 0.6, 196)
 metal_clang(13.5, 0.6, 233)
-braam(2.0, 2.0, 0.55)
 braam(10.5, 1.5, 0.75)
 braam(18.0, 3.8, 1.0, notes=(26, 38, 45, 50))
 metal_clang(18.0, 0.9, 147)
 for n in range(10):  # ENGINEERED letters
     tick(10.6 + n * 0.04, 0.1, 2400 + n * 120)
-for n in range(6):  # ORCHID letters
-    tick(18.2 + n * 0.06, 0.15, 1800 + n * 140)
-for n in range(11):  # SPARE PARTS
-    tick(18.75 + n * 0.035, 0.07, 4200)
-pad(18.0, 4.0, [50, 57, 62, 65, 69], 0.5)
-sub_drone(18.0, 22.0, 26, 0.4)
-whoosh(18.0, "flash", 0.6)
+# logo reveal: bar lands, ORCHID letters rise, "Spare Parts" settles
+tick(18.62, 0.22, 1500)
+kick(0.35, 18.62)
+for n in range(6):
+    tick(18.6 + n * 0.06, 0.09, 1900 + n * 160)
+taiko(19.15, 0.45, 55)
+metal_clang(19.8, 0.35, 392)
+pad(18.0, 4.5, [50, 57, 62, 65, 69], 0.5)
+sub_drone(18.0, 22.5, 26, 0.4)
 
 # ------------------------------------------------------------------ sidechain + reverb + master
 kick_times = np.array([2.0 + b * BEAT for b in range(int(16 / BEAT))])
@@ -367,6 +360,7 @@ fade = np.ones(N, np.float32)
 fade[-int(0.6 * SR):] = np.linspace(1, 0, int(0.6 * SR)) ** 2
 fade[: int(0.01 * SR)] = np.linspace(0, 1, int(0.01 * SR))
 mix *= fade
+mix = mix[:, int(START * SR):]
 mix = mix / np.max(np.abs(mix)) * 0.89
 
 out = sys.argv[1]

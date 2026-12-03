@@ -5,17 +5,18 @@ Theme: "Cyan Blueprint / Precision Noir" - teal-steel grade, blueprint HUD,
 kinetic typography, 2.5D camera moves (zoom/rotate/keystone), speed ramps,
 zoom-through, whip and light-flash transitions. Human shots are excluded.
 
-usage: render_video.py SOURCE.mp4 WORKDIR OUT_SILENT.mp4
+usage: render_video.py SOURCE.mp4 WORKDIR OUT_SILENT.mp4 LOGO_DIR (from prep_logo.py)
 """
 import math, os, subprocess, sys
 from multiprocessing import Pool
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-SRC, WORK, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+SRC, WORK, OUT, LOGO = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 W, H, FPS = 1080, 1920, 30
 SW, SH = 720, 1280
-DUR = 22.0
+DUR = 22.5
+START = 2.0  # no intro: the film opens on the CAD shot
 NF = int(DUR * FPS)
 CYAN = np.array([0.12, 0.80, 0.92], np.float32)
 FONT_BOLD = "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
@@ -49,8 +50,8 @@ SHOTS = [
 ]
 END_BG_SRC = (22.40, 23.70)  # living background for brand lockup
 # transition at the start of shot i (index into SHOTS; 0 = from intro)
-TRANS_IN = ["zoom", "whip_up", "zoom", "whip_left", "flash", "zoom", "whip_right", "zoom", "flash"]
-IMPACTS = [2.0, 10.5, 18.0]
+TRANS_IN = ["fadein", "whip_up", "zoom", "whip_left", "flash", "zoom", "whip_right", "zoom", "flash"]
+IMPACTS = [10.5, 18.0]
 
 
 def ease(x):
@@ -268,6 +269,7 @@ def shot_frame(t):
                 mix_other = (idx - 1, t - 1 / FPS, 0.5)
         elif tin == "flash":
             gain += 1.6 * math.exp(-(d_in / 0.07) ** 2)
+    fade = ease(d_in / 0.6) if tin == "fadein" else 1.0
     # ---- outgoing
     if d_out < TW:
         p = 1 - d_out / TW
@@ -301,7 +303,7 @@ def shot_frame(t):
         img = chroma(img, ca)
     if gain > 0:
         img = img + gain * np.array([1.0, 0.92, 0.82], np.float32) * (0.35 + img)
-    return img, idx
+    return img * fade, idx
 
 
 # ---------------------------------------------------------------- graphics
@@ -425,89 +427,124 @@ def scanline(img, y, alpha):
 
 
 # ---------------------------------------------------------------- frames
-def intro_frame(t):
-    img = np.zeros((H, W, 3), np.float32) + np.array([0.01, 0.025, 0.035], np.float32)
-    # faint living footage of the CAD screen deep behind
-    bg = render_shot(0, 2.0, 1.6, (0, 0))
-    bg = np.asarray(Image.fromarray((bg * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(28))).astype(np.float32) / 255
-    img = img + bg * 0.16 * ease(t / 1.2)
-    img = blueprint_grid(img, t, 0.9 * (1 - ease((t - 1.55) / 0.4)))
-    img = scanline(img, lerp(-100, H + 100, ease(t / 1.9)), 0.55 * (1 - ease((t - 1.7) / 0.3)))
-    img = particles(img, t, 0.7)
-    mask = kinetic_word("PRECISION", FONT_BOLD, 150, t, 0.35, (W / 2, H / 2), tracking=0.06,
-                       stagger=0.05, dur=0.5, track_grow=0.06)
-    # thin line under word drawing outwards
-    ln = Image.new("L", (W, H), 0)
-    p = ease_out((t - 0.55) / 0.7)
-    ImageDraw.Draw(ln).line([(W / 2 - 330 * p, H / 2 + 105), (W / 2 + 330 * p, H / 2 + 105)], fill=255, width=3)
-    img = composite(img, ln, CYAN, 0.9)
-    img = composite(img, mask, (0.96, 0.98, 1.0), 1.0, sweep=lerp(-400, W + H * 0.35 + 400, ease((t - 0.9) / 0.8)))
-    # punch through at the end
-    p2 = max(0.0, (t - 1.75) / 0.25)
-    if p2 > 0:
-        sc = 1 + 2.5 * p2 ** 2
-        pil = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
-        w2, h2 = int(W * sc), int(H * sc)
-        img = np.asarray(pil.resize((w2, h2), Image.BILINEAR).crop(((w2 - W) // 2, (h2 - H) // 2, (w2 - W) // 2 + W, (h2 - H) // 2 + H))).astype(np.float32) / 255
-        img = zoom_blur(img, 0.3 * p2)
-        img = img + 1.8 * p2 ** 3
-    return img
+# ---------------------------------------------------------------- logo end card
+BRAND_RED = np.array([196, 22, 28], np.float32) / 255
+INK = np.array([0.06, 0.06, 0.07], np.float32)
+_logo = {}
+
+
+def logo_layers():
+    if not _logo:
+        for n in ("bar", "orchid", "spare"):
+            _logo[n] = np.asarray(Image.open(os.path.join(LOGO, n + ".png"))).astype(np.float32) / 255
+        o = _logo["orchid"]
+        cols = np.where((o > 0.1).any(0))[0]
+        segs, s0 = [], cols[0]
+        for a, b in zip(cols[:-1], cols[1:]):  # split ORCHID into letters for a staggered rise
+            if b - a > 1:
+                segs.append((s0, a + 1)); s0 = b
+        segs.append((s0, cols[-1] + 1))
+        _logo["letters"] = segs
+        _logo["base"] = np.where((o > 0.1).any(1))[0].max() + 2
+    return _logo
+
+
+def studio_bg(u):
+    yy, xx = np.ogrid[0:H, 0:W]
+    r = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H * 0.48) / (H * 0.55)) ** 2).astype(np.float32)
+    c_in, c_out = np.array([0.99, 0.988, 0.982], np.float32), np.array([0.80, 0.815, 0.835], np.float32)
+    bg = c_in + (c_out - c_in) * np.clip(r, 0, 1)[..., None] ** 1.5
+    # ghost of the machine: monochrome, very soft, slowly drifting behind the logo
+    src_t = lerp(END_BG_SRC[0], END_BG_SRC[1], min(u / 4.5, 1))
+    q = quad(lerp(1.2, 1.32, u / 4.5), 0, 0, 0, 0, 0)
+    g = Image.fromarray(sample(END_CLIP, src_t)).convert("L").transform((W // 4, H // 4), Image.QUAD,
+                                                                       [c for p in q for c in p], Image.BILINEAR)
+    g = np.asarray(g.filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
+    bg = bg * (1 - 0.07 * (1 - g))[..., None]
+    # soft travelling light
+    lx = lerp(-300, W + 300, ease(u / 4.5))
+    bg = bg + 0.05 * np.exp(-(((xx - lx) + (yy - H / 2) * 0.4) / 380.0) ** 2)[..., None].astype(np.float32)
+    return bg
 
 
 def end_frame(t):
     u = t - 18.0
-    src_t = lerp(END_BG_SRC[0], END_BG_SRC[1], u / 4.0)
-    frame = sample(END_CLIP, src_t)
-    s = lerp(1.25, 1.40, u / 4.0)
-    q = quad(s, 0, 0, lerp(0.5, -0.5, u / 4), 0.0, 0.0)
-    bg = Image.fromarray(frame).transform((W // 2, H // 2), Image.QUAD, [c for p in q for c in p], Image.BILINEAR)
-    bg = bg.filter(ImageFilter.GaussianBlur(14)).resize((W, H), Image.BILINEAR)
-    img = grade(np.asarray(bg).astype(np.float32) / 255)
-    img = img * 0.32 + np.array([0.0, 0.02, 0.035], np.float32)
-    img = blueprint_grid(img, u + 0.2, 0.25)
-    img = particles(img, t, 1.0)
-    cy = H / 2 + 40
-    # emblem: precision ring drawing on
-    em = Image.new("L", (W, H), 0)
-    d = ImageDraw.Draw(em)
-    pe = ease_out((u - 0.15) / 0.8)
-    R, ec = 78, (W / 2, cy - 260)
-    if pe > 0:
-        d.arc([ec[0] - R, ec[1] - R, ec[0] + R, ec[1] + R], -90, -90 + 360 * pe, fill=255, width=4)
-        d.arc([ec[0] - R + 18, ec[1] - R + 18, ec[0] + R - 18, ec[1] + R - 18], 90, 90 + 300 * pe, fill=150, width=2)
-        for dx, dy in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
-            a0, a1 = R - 12, R + 22 * pe
-            d.line([(ec[0] + dx * a0, ec[1] + dy * a0), (ec[0] + dx * a1, ec[1] + dy * a1)], fill=255, width=3)
-        rr = 7 * ease_out((u - 0.6) / 0.3)
-        d.ellipse([ec[0] - rr, ec[1] - rr, ec[0] + rr, ec[1] + rr], fill=255)
-    img = composite(img, em, CYAN, 1.0)
-    # line
-    ln = Image.new("L", (W, H), 0)
-    pl = ease_out((u - 0.1) / 0.6)
-    ImageDraw.Draw(ln).line([(W / 2 - 360 * pl, cy + 20), (W / 2 + 360 * pl, cy + 20)], fill=255, width=2)
-    img = composite(img, ln, CYAN, 0.8)
-    m1 = kinetic_word("ORCHID", FONT_BOLD, 175, t, 18.2, (W / 2, cy - 75), tracking=0.10, stagger=0.06,
-                      dur=0.55, track_grow=0.012)
-    img = composite(img, m1, (0.97, 0.98, 1.0), 1.0, sweep=lerp(-500, W + H * 0.35 + 300, ease((u - 1.3) / 1.1)))
-    m2 = kinetic_word("SPARE PARTS", FONT_MED, 50, t, 18.75, (W / 2, cy + 85), tracking=0.62, stagger=0.035,
-                      dur=0.4, rise=-1.0, track_grow=0.01)
-    img = composite(img, m2, CYAN * 1.05, 1.0)
-    # flash in
-    img = img + 2.5 * math.exp(-(u / 0.09) ** 2) + glow_soft(u)
-    # fade out
-    img = img * (1 - ease((u - 3.35) / 0.65))
+    L = logo_layers()
+    img = studio_bg(u)
+    sc = lerp(0.94, 1.0, ease_out(u / 4.5, 2))  # slow push-in on the logo
+    lw, lh = L["bar"].shape[1], L["bar"].shape[0]
+    # --- build animated layers at logo resolution
+    bar = L["bar"].copy()
+    pb = ease_out((u - 0.30) / 0.55, 4)
+    bx = np.where((bar > 0.05).any(0))[0]
+    cut = int(bx[0] + (bx[-1] - bx[0] + 2) * pb)
+    bar[:, cut:] = 0
+    orc = np.zeros_like(L["orchid"])
+    base = L["base"]
+    for n, (a, b) in enumerate(L["letters"]):
+        p = ease_out((u - 0.55 - n * 0.06) / 0.6, 4)
+        if p <= 0:
+            continue
+        dy = int((1 - p) * 110)
+        col = L["orchid"][:, a:b]
+        sh = np.zeros_like(col)
+        if dy < lh:
+            sh[dy:] = col[: lh - dy] if dy > 0 else col
+        sh[base:] = 0  # clip line: letters rise from behind the baseline
+        orc[:, a:b] = sh * min(1, p * 1.5)
+    spr = np.zeros_like(L["spare"])
+    ps = ease_out((u - 1.15) / 0.7, 3)
+    if ps > 0:
+        dx = int((1 - ps) * -70)
+        src = L["spare"]
+        if dx < 0:
+            spr[:, :dx] = src[:, -dx:]
+        else:
+            spr = src.copy()
+        left = np.where((src > 0.05).any(0))[0][0]
+        spr[:, :left - 4] = 0  # emerges from just right of the D
+        spr *= ps
+    # --- place on frame
+    tw_, th_ = int(lw * sc), int(lh * sc)
+    ox, oy = (W - tw_) // 2, int(H * 0.47) - th_ // 2
+    def up(a):
+        return np.asarray(Image.fromarray((a * 255).astype(np.uint8)).resize((tw_, th_), Image.LANCZOS)).astype(np.float32) / 255
+    mb, mo, ms = up(bar), up(orc), up(spr)
+    ink = np.clip(mo + ms, 0, 1)
+    allm = np.clip(ink + mb, 0, 1)
+    # soft contact shadow
+    shd = Image.fromarray((allm * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(16))
+    shd = np.asarray(shd).astype(np.float32) / 255
+    reg = img[oy + 18:oy + 18 + th_, ox:ox + tw_]
+    img[oy + 18:oy + 18 + th_, ox:ox + tw_] = reg * (1 - 0.22 * shd[..., None])
+    reg = img[oy:oy + th_, ox:ox + tw_]
+    # metallic glint passing over the mark
+    gx = np.arange(tw_, dtype=np.float32)[None, :] + np.arange(th_, dtype=np.float32)[:, None] * 0.6
+    gp = lerp(-200, tw_ + 200, ease((u - 1.9) / 0.9))
+    glint = (np.exp(-((gx - gp) / 40.0) ** 2) * 0.45)[..., None]
+    ink_col = INK + glint
+    red_col = BRAND_RED + glint * 0.6
+    reg = reg * (1 - ink[..., None]) + ink_col * ink[..., None]
+    reg = reg * (1 - mb[..., None]) + red_col * mb[..., None]
+    img[oy:oy + th_, ox:ox + tw_] = reg
+    # glossy floor reflection
+    rh = min(th_, H - (oy + th_ + 6))
+    fall = (np.linspace(1, 0, rh, dtype=np.float32) ** 2 * 0.09)[:, None]
+    ri, rb = ink[::-1][:rh] * fall, mb[::-1][:rh] * fall
+    y2 = oy + th_ + 6
+    reg = img[y2:y2 + rh, ox:ox + tw_]
+    reg = reg * (1 - ri[..., None]) + INK * ri[..., None]
+    reg = reg * (1 - rb[..., None]) + BRAND_RED * rb[..., None]
+    img[y2:y2 + rh, ox:ox + tw_] = reg
+    # white flash bridging from the last shot, then final fade
+    img = img + 1.4 * math.exp(-(u / 0.16) ** 2)
+    img = img * (1 - ease((u - 4.15) / 0.35))
     return img
-
-
-def glow_soft(u):
-    return 0.0
 
 
 def render_frame(n):
     t = n / FPS
-    if t < 2.0:
-        img = intro_frame(t)
-    elif t < 18.0:
+    if t < 18.0:
         img, idx = shot_frame(t)
         img = particles(img, t, 0.8)
         hud_a = ease((t - 2.0) / 0.4) * (1 - ease((t - 17.6) / 0.4))
@@ -518,7 +555,7 @@ def render_frame(n):
             img = composite(img, mk, (0.98, 0.99, 1.0), 0.92)
     else:
         img = end_frame(t)
-    img = img * VIGNETTE
+    img = img * VIGNETTE if t < 18.0 else img * (0.65 + 0.35 * VIGNETTE)
     gr = GRAIN[n % 6]
     gr = np.asarray(Image.fromarray(((gr * 0.18 + 0.5).clip(0, 1) * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255 - 0.5
     img = img + gr[..., None] * 0.07
@@ -543,12 +580,12 @@ def worker(args):
 if __name__ == "__main__":
     os.makedirs(WORK, exist_ok=True)
     load_all()
-    if len(sys.argv) > 4 and sys.argv[4] == "preview":
-        for tt in [float(x) for x in sys.argv[5].split(",")]:
+    if len(sys.argv) > 5 and sys.argv[5] == "preview":
+        for tt in [float(x) for x in sys.argv[6].split(",")]:
             Image.fromarray(render_frame(int(tt * FPS))).save(os.path.join(WORK, f"prev_{tt:05.2f}.jpg"), quality=88)
         sys.exit(0)
     nw = 4
-    bounds = np.linspace(0, NF, nw + 1).astype(int)
+    bounds = np.linspace(int(START * FPS), NF, nw + 1).astype(int)
     jobs = [(bounds[i], bounds[i + 1], os.path.join(WORK, f"chunk{i}.mp4")) for i in range(nw)]
     with Pool(nw) as pool:
         parts = pool.map(worker, jobs)
