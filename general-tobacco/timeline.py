@@ -11,7 +11,7 @@ BPM = 120
 BEAT = 60.0 / BPM
 
 INTRO = 3.5      # kinetic title over the cigarette macro
-STAMP = 0.5      # "GT" monogram hit between machining and packing sections
+STAMP = 0.0      # v1.1: "GT" monogram stamp removed on client request
 OUTRO = 4.0      # warehouse hero + logo lock
 
 # Each shot: source in/out (s, e), output duration d, time-ramp, camera move, transition IN.
@@ -43,8 +43,8 @@ SHOTS = [
          cam=dict(z=(1.06, 1.18), yaw=(0.0001, -0.00008))),
     dict(s=26.60, e=28.10, d=1.0, ramp="in",  tin="glitch",
          cam=dict(z=(1.12, 1.22), r=(-0.8, 0.8))),
-    # --- GT stamp sits here (STAMP seconds) ---
-    dict(s=29.66, e=30.70, d=0.5, ramp="lin", tin="stamp_out",
+    # --- music drop lands here (GT stamp removed in v1.1) ---
+    dict(s=29.66, e=30.70, d=0.5, ramp="lin", tin="flash",
          cam=dict(z=(1.20, 1.10))),
     dict(s=30.76, e=32.05, d=1.0, ramp="lin", tin="cut",
          cam=dict(z=(1.08, 1.20), x=(-0.02, 0.02))),
@@ -67,7 +67,8 @@ SHOTS = [
          cam=dict(z=(1.04, 1.30), y=(0.0, 0.03), pitch=(0.00006, -0.00004))),
 ]
 
-STAMP_AFTER = 11  # index of the shot the stamp follows
+STAMP_AFTER = None  # stamp removed
+DROP_SHOT = 12     # shot where the second half of the music drops
 
 
 def build():

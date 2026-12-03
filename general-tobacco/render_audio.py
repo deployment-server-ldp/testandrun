@@ -20,7 +20,7 @@ rng = np.random.default_rng(11)
 BEAT = TL.BEAT
 
 INTRO_HIT = 1.75
-stamp = next(s for s in SEGS if s["kind"] == "stamp")
+stamp = next(s for s in SEGS if s.get("idx") == TL.DROP_SHOT)
 outro = next(s for s in SEGS if s.get("outro"))
 T_MAIN = TL.INTRO
 T_STAMP = stamp["t0"]
@@ -299,44 +299,36 @@ def drums_track():
 
 
 def sfx_track():
+    """v1.1: no whooshes; transitions carry only light hits so the cut sounds clean."""
     out = buf()
-    # intro: riser into title hit, line draw shimmer, exit whoosh
-    place(out, riser(1.6), INTRO_HIT - 1.6, 0.8)
-    place(out, shimmer(), 0.35, 0.8)
+    # intro: soft riser into the title hit
+    place(out, riser(1.6), INTRO_HIT - 1.6, 0.4)
+    place(out, shimmer(), 0.35, 0.5)
     place(out, impact(1.2), INTRO_HIT, 1.0)
     place(out, sub_hit(), INTRO_HIT, 0.8)
     place(out, braam(38, 3.5), INTRO_HIT, 0.5)
-    place(out, whoosh(0.7, 0.75, up=True), TL.INTRO - 0.55, 0.9)
-    # per-cut transition sound design
     for s in SEGS:
-        if s["kind"] != "shot":
+        if s["kind"] != "shot" or s.get("idx") == TL.DROP_SHOT:
             continue
         tc, tin = s["t0"], s.get("tin")
-        if tin and tin.startswith("whip"):
-            place(out, whoosh(0.45, 0.6), tc - 0.27, 0.75)
-        elif tin == "zoom":
-            place(out, whoosh(0.6, 0.7, up=True), tc - 0.42, 0.6)
-            place(out, sub_hit(), tc, 0.35)
+        if tin == "zoom":
+            place(out, sub_hit(), tc, 0.3)
         elif tin == "flash":
-            place(out, shimmer(), tc - 0.55, 0.9)
-            place(out, impact(0.6), tc, 0.4)
-        elif tin == "leak":
-            place(out, whoosh(0.8, 0.5, up=False), tc - 0.4, 0.45)
+            place(out, impact(0.6), tc, 0.35)
         elif tin == "glitch":
-            place(out, glitch_sfx(), tc - 0.06, 1.0)
+            place(out, glitch_sfx(), tc - 0.06, 0.6)
         elif tin == "cut":
-            place(out, impact(0.35), tc, 0.22)
-    # GT stamp: riser, silence beat, slam
-    place(out, riser(2.0), T_STAMP - 2.0, 0.9)
-    place(out, impact(1.5), T_STAMP + 0.12, 1.1)
-    place(out, sub_hit(), T_STAMP + 0.12, 1.0)
-    place(out, braam(38, 2.0), T_STAMP + 0.12, 0.45)
+            place(out, impact(0.35), tc, 0.18)
+    # music drop: one-beat break with snare roll, then slam
+    place(out, impact(1.5), T_STAMP, 1.0)
+    place(out, sub_hit(), T_STAMP, 0.9)
+    place(out, braam(38, 2.0), T_STAMP, 0.4)
     # outro: logo lock
-    place(out, riser(1.4), T_LOGO - 1.4, 0.7)
+    place(out, riser(1.4), T_LOGO - 1.4, 0.35)
     place(out, impact(1.6), T_LOGO, 1.15)
     place(out, sub_hit(), T_LOGO, 1.0)
     place(out, braam(38, 4.5), T_LOGO, 0.75)
-    place(out, shimmer(), T_LOGO + 0.6, 0.6)
+    place(out, shimmer(), T_LOGO + 0.6, 0.4)
     return out
 
 
@@ -345,7 +337,7 @@ def main():
     # duck music slightly around big hits
     t = np.arange(N) / SR
     duck = np.ones(N)
-    for th in (INTRO_HIT, T_STAMP + 0.12, T_LOGO):
+    for th in (INTRO_HIT, T_STAMP, T_LOGO):
         duck -= 0.45 * np.exp(-np.clip(t - th, 0, None) * 3) * (t >= th)
     # intro & outro: pad-led, drums fade in/out
     mix = music * duck[:, None] + sfx_track()

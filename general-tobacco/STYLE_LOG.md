@@ -14,6 +14,10 @@ different (grade, typography motion, transitions, music genre, pacing).
 - Music: original synth score, 120 BPM D minor industrial-cinematic pulse, machine ticks, sidechained sub,
   arp after the stamp; impacts/braams at title, stamp and logo; whooshes/risers on transitions.
 
+## v1.1 — client revision
+- Removed the "GT" monogram stamp; that cut now uses a flash into the music drop.
+- Removed all whoosh SFX (intro exit, whips, zooms, leaks); risers softened. Client prefers clean transitions without whooshes.
+
 Ideas not yet used (for next versions): monochrome + single red accent, split-screen grid
 montage, macro "product-reveal" slow luxury pacing with piano/strings, orchestral hybrid,
 lo-fi analog VHS-to-4K reveal, bold Swiss typography with grid lines, 3D extruded logo, light-ray god-rays.
