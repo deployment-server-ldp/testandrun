@@ -18,6 +18,17 @@ different (grade, typography motion, transitions, music genre, pacing).
 - Removed the "GT" monogram stamp; that cut now uses a flash into the music drop.
 - Removed all whoosh SFX (intro exit, whips, zooms, leaks); risers softened. Client prefers clean transitions without whooshes.
 
-Ideas not yet used (for next versions): monochrome + single red accent, split-screen grid
-montage, macro "product-reveal" slow luxury pacing with piano/strings, orchestral hybrid,
+## v2 — "SILVER LINE" (2026-12-04)
+- Source: pack wrapping machine clip (14 s). Humans at 3.9–11.0 s: used only 0–3.9, a lower-left crop of
+  3.95–4.85 (operator out of frame) and 11.0–13.95 (pack conveyor). 21.3 s output.
+- Grade: silver monochrome world with selective colour, only the red packs keep colour; soft bloom.
+- Graphics: champagne-gold Swiss grid. Intro = grid draws on black + registration circle, cells open onto footage.
+  Thirds "+" marks on shots. Freeze-frame with gold frame-in-frame. Mid triptych (3 sliding panels).
+- Type: Caladea serif italic "General Tobacco" over triptych (stagger + blur-to-sharp, tracking widens),
+  outro = stacked serif inside rotating gold seal, "KARACHI" typed on in JetBrains Mono with gold cursor.
+- Transitions: grid-cell reveal, vertical/horizontal slats with gold edge, iris (gold ring), push-up, light dissolve.
+- Music: 90 BPM F minor felt piano + strings, clockwork tick-tock, taiko groove, bell; impacts at brand, freeze, logo.
+  No whooshes.
+
+Ideas not yet used (for next versions): macro "product-reveal" slow luxury pacing, orchestral hybrid,
 lo-fi analog VHS-to-4K reveal, bold Swiss typography with grid lines, 3D extruded logo, light-ray god-rays.
