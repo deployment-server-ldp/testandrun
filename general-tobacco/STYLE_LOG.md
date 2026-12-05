@@ -30,5 +30,18 @@ different (grade, typography motion, transitions, music genre, pacing).
 - Music: 90 BPM F minor felt piano + strings, clockwork tick-tock, taiko groove, bell; impacts at brand, freeze, logo.
   No whooshes.
 
-Ideas not yet used (for next versions): macro "product-reveal" slow luxury pacing, orchestral hybrid,
-lo-fi analog VHS-to-4K reveal, bold Swiss typography with grid lines, 3D extruded logo, light-ray god-rays.
+## v3 — "AMBER CIRCUIT" (2026-12-05)
+- Source: hinge-lid packing line (48.5 s) → 31.2 s. Skipped people: 0–3.1 (wide + tray loading), 34.4–36.4 (hands);
+  blank-feed shot cropped to keep the operator out; old white end card dropped.
+- Client asks now: on-screen PROCESS LABELS only, 1–2 words (no detail lines); music must carry the transitions, no whoosh.
+- Labels: HOPPER FEED, GROUP FORMING, FOIL WRAPPING, PACK FORMING, BLANK FEED, PACK DISCHARGE —
+  Inter Display ExtraBold Italic, outline-to-fill, amber side bar + underline, light sweep, bottom-left.
+- Grade: teal shadows / amber highlights, reds protected; god-rays + anamorphic flare on intro/outro.
+- Intro: italic outline title fills on the lock; outro: 3D extruded logo swings in (yaw/pitch) and locks.
+- Transitions: light-sweep wipe, luma key, rack-focus, spin (rotational motion blur), diagonal split, beat cuts with kick.
+  (Film-burn was tried and dropped: looked like fire — avoid fire imagery for a tobacco brand.)
+- Music: 100 BPM E-minor orchestral hybrid — staccato strings, brass stabs, choir, taiko/toms/snare, timpani rolls.
+  Section changes on bar downbeats with brass+taiko hits; beat cuts get tom accents; foil montage tom run.
+
+Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, neon/cyber night look with synthwave, paper-cut / editorial collage frames,
+hand-drawn technical line-art overlays (blueprint), split-screen speed-ramp montage, lo-fi hip-hop or Arabic-percussion score.
