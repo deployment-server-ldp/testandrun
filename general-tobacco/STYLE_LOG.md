@@ -43,5 +43,18 @@ different (grade, typography motion, transitions, music genre, pacing).
 - Music: 100 BPM E-minor orchestral hybrid — staccato strings, brass stabs, choir, taiko/toms/snare, timpani rolls.
   Section changes on bar downbeats with brass+taiko hits; beat cuts get tom accents; foil montage tom run.
 
+## v4 — "BLUEPRINT" (2026-12-07)
+- Source: tobacco -> making machines -> tray clip (42.4 s) → 28.4 s. Gloved hands in 0–8.3, 23.0–25.0, 27.2–42.4 skipped;
+  intro uses a tight crop of the tobacco (2.2–3.0) with the hand out of frame.
+- Labels (1–2 words): TOBACCO FEED, CIGARETTE MAKING, TRAY FILLING — JetBrains Mono ExtraBold, decode/scramble
+  effect, cyan target ring + elbow leader line, navy plate; tick rulers on left/bottom edges.
+- Grade: clean bright natural commercial look (machine green kept rich), cyan-on-navy blueprint graphics.
+- Signature transition: footage turns into a glowing edge-detected line drawing, then resolves into the next shot.
+  Also scan-line reveal (top-down) and split half-slide; beat cuts with a small kick.
+- Intro/outro: blueprint grid + construction lines, outlined Inter Display SemiBold brand drawn by a wipe then filled,
+  dimension line, KARACHI decoded in mono, scan line over the final logo.
+- Music: 110 BPM D Hijaz — Karplus-Strong oud riff, ney lead, darbuka maqsum (doum/tek/ka), riq, frame drum, drone, sub.
+  Scan reveals land on oud runs, slides on darbuka rolls, cuts on doum, sections on frame drum + sub + strings.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, neon/cyber night look with synthwave, paper-cut / editorial collage frames,
-hand-drawn technical line-art overlays (blueprint), split-screen speed-ramp montage, lo-fi hip-hop or Arabic-percussion score.
+split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
