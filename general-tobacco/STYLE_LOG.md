@@ -56,5 +56,15 @@ different (grade, typography motion, transitions, music genre, pacing).
 - Music: 110 BPM D Hijaz — Karplus-Strong oud riff, ney lead, darbuka maqsum (doum/tek/ka), riq, frame drum, drone, sub.
   Scan reveals land on oud runs, slides on darbuka rolls, cuts on doum, sections on frame drum + sub + strings.
 
+## v4 RED — revision of v4 (2026-12-07)
+- Client feedback: labels in the brand RED theme; keep the WHOLE video (nothing trimmed, hands allowed);
+  no dark transitions / dark intro-outro. → Standing preference: bright frames, red labels, fade to white.
+- Full 0–42.4 s source in 7 contiguous segments, each retimed a few % so cuts land on beats (110 BPM, 78 beats, 42.5 s).
+- Labels: CUT TOBACCO, TOBACCO FEED, CIGARETTE MAKING, TRAY FILLING, QUALITY CHECK — white decoded mono on crimson
+  plate, red target ring + leader line.
+- Transitions: red-ink line drawing on warm-white paper (redline), scan, half-slide, sweep — all bright.
+- Brand: crimson band wipes in, white GENERAL / TOBACCO rise inside it, KARACHI decodes; end logo over the footage, fade to white.
+- Music: v4 Hijaz score re-arranged to the new timeline (oud runs on scan/sweep, darbuka rolls on slides, frame drum on sections).
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, neon/cyber night look with synthwave, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
