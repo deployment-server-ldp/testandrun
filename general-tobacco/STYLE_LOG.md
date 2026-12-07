@@ -66,5 +66,17 @@ different (grade, typography motion, transitions, music genre, pacing).
 - Brand: crimson band wipes in, white GENERAL / TOBACCO rise inside it, KARACHI decodes; end logo over the footage, fade to white.
 - Music: v4 Hijaz score re-arranged to the new timeline (oud runs on scan/sweep, darbuka rolls on slides, frame drum on sections).
 
+## v4 RED 2 — second revision (2026-12-07)
+- Client: v4 RED labels "bilkul farigh" → new caption style; remove the Arabic-sounding music; video quality was dropping.
+  → Avoid maqam/oud/ney/darbuka-style scores. Avoid scramble/decode text effects (looked garbled mid-animation).
+- Quality fixes: lossless PNG source frames, nearest-frame sampling (no blended ghost frames), single LANCZOS
+  crop-zoom straight from source (no rotation/perspective resample), gentle push-ins only (≤1.06x), no film grain,
+  final video stream copied from the CRF 16 render (no second re-encode).
+- Labels: slanted crimson bar shoots in, big white Inter Display Black Italic word rises letter-by-letter inside it,
+  white index tab (01–05) with red number; exit: letters drop, bar retracts.
+- Transitions: zoom push with light bloom (replaces red-ink line art), scan line, half-slide, diagonal red sweep.
+- Music: 110 BPM A-minor modern cinematic electronic — felt piano + pluck arp intro, four-on-the-floor kick, claps,
+  offbeat hats, sidechained supersaw chords, sub bass, pluck lead; chord stabs on cuts, impact chord on the logo.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, neon/cyber night look with synthwave, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.

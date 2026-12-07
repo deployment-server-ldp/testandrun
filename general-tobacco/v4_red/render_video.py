@@ -20,6 +20,8 @@ PAPER = np.array(E.PAPER, np.float32)
 WHITE = np.array([0.97, 0.98, 1.0], np.float32)
 F_BRAND = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
 F_THIN = "/usr/share/fonts/opentype/inter/InterDisplay-Light.otf"
+F_SEMI = "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
+F_LABEL = "/usr/share/fonts/opentype/inter/InterDisplay-BlackItalic.otf"
 F_MONO = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Regular.ttf"
 F_MONO_B = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-ExtraBold.ttf"
 FRAMES_DIR = None
@@ -63,18 +65,11 @@ def ei3(t):
 @lru_cache(maxsize=40)
 def load_src(i):
     i = int(max(0, min(NSRC - 1, i)))
-    return np.asarray(Image.open(os.path.join(FRAMES_DIR, f"{i:05d}.jpg")).convert("RGB"))
+    return np.asarray(Image.open(os.path.join(FRAMES_DIR, f"{i:05d}.png")).convert("RGB"))
 
 
 def src_frame(t):
-    f = t * FPS
-    i0 = math.floor(f)
-    a = f - i0
-    if a < 0.1:
-        return load_src(i0).astype(np.float32) / 255
-    if a > 0.9:
-        return load_src(i0 + 1).astype(np.float32) / 255
-    return (load_src(i0) * (1 - a) + load_src(i0 + 1) * a).astype(np.float32) / 255
+    return load_src(int(round(t * FPS))).astype(np.float32) / 255
 
 
 def cam_matrix(cx, cy, z, r, yaw, pitch, dx=0.0, dy=0.0):
@@ -122,14 +117,32 @@ def zoom_fix(i, cam):
     return _fix[i]
 
 
-def warp(img, p, fix, extra_z=1.0, dx=0.0, dy=0.0):
-    M = cam_matrix(p["cx"], p["cy"], p["z"] * fix * extra_z, p["r"], p["yaw"], p["pitch"], dx, dy)
-    Mi = np.linalg.inv(M)
-    Mi = Mi / Mi[2, 2]
-    pil = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
-    out = pil.transform((W, H), Image.PERSPECTIVE, tuple(Mi.flatten()[:8]), resample=Image.BICUBIC)
-    out = out.filter(ImageFilter.UnsharpMask(radius=2.0, percent=65, threshold=2))
+def warp(img, p, fix=1.0, extra_z=1.0, dx=0.0, dy=0.0):
+    """Clean push-in: one LANCZOS resample straight from the source pixels (no rotation / perspective resampling)."""
+    z = max(1.0, p["z"] * extra_z)
+    cw, ch = SW / z, SH / z
+    x0 = min(max(p["cx"] * SW - cw / 2 - dx / (W / SW) / z, 0), SW - cw)
+    y0 = min(max(p["cy"] * SH - ch / 2 - dy / (H / SH) / z, 0), SH - ch)
+    pil = Image.fromarray((np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8))
+    out = pil.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch))
+    out = out.filter(ImageFilter.UnsharpMask(radius=1.3, percent=60, threshold=3))
     return np.asarray(out, np.float32) / 255.0
+
+
+def punch(img, z):
+    """Scale a rendered frame about its centre (used only inside fast transitions)."""
+    if z <= 1.001:
+        return img
+    cw, ch = W / z, H / z
+    pil = Image.fromarray((np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8))
+    return np.asarray(pil.resize((W, H), Image.BICUBIC, box=((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2)), np.float32) / 255
+
+
+def zoom_blur(img, z, s):
+    acc = np.zeros_like(img)
+    for k in range(5):
+        acc += punch(img, z * (1 + s * k / 4))
+    return acc / 5
 
 
 # ------------------------------------------------------------ look: clean bright natural
@@ -164,7 +177,7 @@ def grade(x):
 def add_grain(img, fi):
     g = np.roll(GRAIN[fi % 6], (fi * 29) % (H // 2), axis=0)
     g = np.asarray(Image.fromarray(g).resize((W, H), Image.BILINEAR))[..., None]
-    return np.clip(img + g * 0.014, 0, 1)
+    return img
 
 
 def blur(img, r):
@@ -254,46 +267,64 @@ def soft_shadow(a, r=10):
     return np.asarray(Image.fromarray((a[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r)), np.float32)[..., None] / 255
 
 
-def callout(img, g):
-    """Red label: target ring + leader line + crimson plate with decoded white text."""
-    for b0, b1, text, (tx, ty) in E.LABELS:
-        t0, t1 = b0 * E.BEAT + 0.3, b1 * E.BEAT - 0.25
-        if not (t0 <= g < t1 + 0.3):
+def step_label(img, g):
+    """Kinetic step tag: slanted crimson bar shoots in, big white Black Italic word rises letter-by-letter inside it,
+    a small white index tab ("01") sits on its top-left; exit: text drops, bar retracts to the right."""
+    for n, (b0, b1, text, _) in enumerate(E.LABELS):
+        t0, t1 = b0 * E.BEAT + 0.25, b1 * E.BEAT - 0.3
+        if not (t0 <= g < t1 + 0.45):
             continue
         t = g - t0
-        vis = 1 - eio(prog(g, t1 - 0.1, t1 + 0.25))
-        px, py = tx * W, ty * H
-        a = np.zeros((H, W, 1), np.float32)
-        r = lerp(70, 34, eo(prog(t, 0.0, 0.4)))
-        d = np.sqrt((XX - px) ** 2 + (YY - py) ** 2)[..., None]
-        ring = np.clip(1 - np.abs(d - r) / 2.0, 0, 1) * eo(prog(t, 0.0, 0.25))
-        dot = (d < 7).astype(np.float32) * eo(prog(t, 0.1, 0.3))
-        a = np.maximum(a, ring + dot)
-        lx0, ly0 = px - r * 0.7, py + r * 0.7
-        ex, ey = 120, H * 0.80 - 60
-        q1 = eo(prog(t, 0.15, 0.45))
-        q2 = eo(prog(t, 0.35, 0.7))
+        size = 78 if len(text) <= 13 else 68
+        f = font(F_LABEL, size)
+        tw = f.getlength(text)
+        x0, yb = 78, int(H * 0.835)
+        pad = 34
+        bw = tw + 2 * pad + 30
+        top, bot = yb - size * 0.73 - 26, yb + 26
+        slant = (bot - top) * 0.21
+        q_in = eoc(prog(t, 0.0, 0.42))
+        q_out = ei3(prog(g, t1, t1 + 0.4))
+        xa = x0 + bw * q_out
+        xb = x0 + bw * q_in
+        bar = np.zeros((H, W, 1), np.float32)
+        if xb > xa + 1:
+            sh = (YY[..., None] - top) / (bot - top)  # slanted (parallelogram) edges
+            xs = XX[..., None] + slant * (1 - sh)
+            bar = ((YY[..., None] >= top) & (YY[..., None] < bot) & (xs >= xa) & (xs < xb)).astype(np.float32)
+            bar = np.asarray(Image.fromarray((bar[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7)),
+                             np.float32)[..., None] / 255
+        img = img * (1 - soft_shadow(bar, 16) * 0.3)
+        img = comp(img, bar, RED)
+        # letters rise inside the bar, staggered; drop out on exit
         L = Image.new("L", (W, H), 0)
-        dr = ImageDraw.Draw(L)
-        mx, my = lerp(lx0, ex + 300, q1), lerp(ly0, ey, q1)
-        dr.line([(lx0, ly0), (mx, my)], fill=255, width=4)
-        if q2 > 0:
-            dr.line([(ex + 300, ey), (lerp(ex + 300, ex - 56, q2), ey)], fill=255, width=4)
-        a = np.maximum(a, np.asarray(L, np.float32)[..., None] / 255)
-        s = scramble(text, prog(t, 0.45, 1.05), int(g * 30))
-        size = 74 if len(text) <= 12 else 62
-        ta, w = text_alpha(s, F_MONO_B, size, ex - 30, ey - 26)
-        f = font(F_MONO_B, size)
-        full_w = f.getlength(text)
-        plate = np.zeros((H, W, 1), np.float32)
-        pw = (full_w + 52) * eo(prog(t, 0.4, 0.75))
-        plate[int(ey - 26 - size * 0.98):int(ey - 6), int(ex - 56):int(ex - 56 + pw)] = 1
-        img = img * (1 - soft_shadow(plate, 14) * 0.35 * vis)
-        img = comp(img, a * vis, RED)
-        img = comp(img, np.clip(soft_shadow(a, 3) - a, 0, 1) * 0.5 * vis, PAPER)  # white halo keeps lines readable
-        img = comp(img, a * vis, RED)
-        img = comp(img, plate * 0.96 * vis, RED)
-        img = comp(img, ta * vis, PAPER)
+        d = ImageDraw.Draw(L)
+        cx = x0 + pad + slant * 0.5
+        for k, c in enumerate(text):
+            rq = eoc(prog(t, 0.18 + 0.028 * k, 0.5 + 0.028 * k))
+            oq = ei3(prog(g, t1 - 0.12 + 0.012 * k, t1 + 0.2 + 0.012 * k))
+            dy = (1 - rq) * size * 0.9 + oq * size * 0.9
+            d.text((cx, yb + dy), c, font=f, fill=255, anchor="ls")
+            cx += f.getlength(c)
+        ta = np.asarray(L, np.float32)[..., None] / 255 * bar
+        img = comp(img, ta, PAPER)
+        # index tab: small white plate with red number above the bar's left end
+        tq = eo(prog(t, 0.3, 0.6)) * (1 - q_out)
+        if tq > 0:
+            
+            num = f"{n + 1:02d}"
+            tab = np.zeros((H, W, 1), np.float32)
+            tx0, ty1 = int(x0 + slant + 4), int(top - 8)
+            tab[ty1 - 54:ty1, tx0:tx0 + int(104 * tq)] = 1
+            img = img * (1 - soft_shadow(tab, 10) * 0.25)
+            img = comp(img, tab * 0.97, PAPER)
+            na, _ = text_alpha(num, F_BRAND, 36, tx0 + 52, ty1 - 13, tracking=3, anchor="ms")
+            img = comp(img, na * tab, RED)
+            # thin red tick line from tab to the right
+            tick = np.zeros((H, W, 1), np.float32)
+            lx = tx0 + 118
+            tick[ty1 - 29:ty1 - 25, lx:lx + int(160 * tq)] = 1
+            img = comp(img, tick * 0.9, PAPER)
     return img
 
 
@@ -324,9 +355,9 @@ def brand_band(img, t_in, t_lock, t_out, g, yc, big=128, sub_seed=0):
     ta = np.asarray(L, np.float32)[..., None] / 255
     ta = ta * band  # masked by the band
     img = comp(img, ta, PAPER)
-    ka, _ = text_alpha(scramble("KARACHI", prog(g, t_lock + 0.1, t_lock + 0.8), int(g * 30) + sub_seed), F_MONO_B, 40,
-                       W / 2, y1 - 26, tracking=22, anchor="ms")
-    img = comp(img, ka * band * 0.95, PAPER)
+    ka, _ = text_alpha("KARACHI", F_SEMI, 38, W / 2, y1 - 26 + 14 * (1 - eo(prog(g, t_lock + 0.1, t_lock + 0.6))),
+                       tracking=int(lerp(40, 20, eo(prog(g, t_lock + 0.1, t_lock + 0.8)))), anchor="ms")
+    img = comp(img, ka * band * 0.95 * eo(prog(g, t_lock + 0.1, t_lock + 0.5)), PAPER)
     # white rule under the brand
     rule = np.zeros((H, W, 1), np.float32)
     rw = 230 * eo(prog(g, t_lock, t_lock + 0.4))
@@ -346,7 +377,7 @@ def footage(sh, tl, extra_z=1.0, dx=0.0, dy=0.0):
     u = tl / sh["d"]
     p = cam_at(sh["cam"], clamp(u, -0.1, 1.1))
     t = min(max(src_time(sh, tl), 0), (NSRC - 1) / FPS)
-    return grade(warp(src_frame(t), p, zoom_fix(sh["i"], sh["cam"]), extra_z, dx, dy))
+    return grade(warp(src_frame(t), p, 1.0, extra_z, dx, dy))
 
 
 def core(idx, tl):
@@ -355,22 +386,26 @@ def core(idx, tl):
 
 # ------------------------------------------------------------ transitions (all bright)
 
-TDUR = {"redline": 9, "scan": 12, "slide": 11, "sweep": 12}
+TDUR = {"zoom": 10, "scan": 12, "slide": 11, "sweep": 12}
 PRE = 7
 
 
 def transition(kind, A, B, k):
     n = TDUR[kind]
     q = prog(k, 0, n)
-    if kind == "redline":
-        e = eio(q)
-        return np.clip(redline_of(B) * (1 - e) + B * e, 0, 1)
+    if kind == "zoom":
+        if q < 0.5:
+            u = eio(q * 2)
+            out = zoom_blur(A, 1 + 0.35 * u, 0.06 * u)
+        else:
+            u = eio((q - 0.5) * 2)
+            out = zoom_blur(B, 1.3 - 0.3 * u, 0.06 * (1 - u))
+        light = math.exp(-((q - 0.5) / 0.16) ** 2)
+        return np.clip(out + light * 0.16, 0, 1)
     if kind == "scan":
         sy = lerp(-20, H + 20, eio(q))
         m = (YY < sy)[..., None].astype(np.float32)
         out = A * (1 - m) + B * m
-        ink = np.clip(1 - (sy - YY) / 240, 0, 1)[..., None] * m
-        out = out * (1 - ink * 0.8) + redline_of(B) * ink * 0.8
         band = np.exp(-((YY - sy) / 5.0) ** 2)[..., None]
         glow = np.exp(-((YY - sy) / 60.0) ** 2)[..., None]
         out = comp(out, band, RED)
@@ -414,19 +449,14 @@ def render_frame(fi):
     img = core(idx, tl)
     nxt = E.SHOTS[idx + 1] if idx + 1 < len(E.SHOTS) else None
     k_out = (sh["d"] - tl) * FPS
-    if nxt is not None and nxt["tin"] == "redline" and k_out < PRE:
-        img = pre_redline(img, k_out)
     tin = sh["tin"]
     if tin and k < TDUR[tin] + 1:
-        if tin == "redline":
-            img = transition(tin, None, img, k)
-        else:
-            prev = E.SHOTS[idx - 1]
-            img = transition(tin, core(idx - 1, prev["d"] + tl), img, k)
+        prev = E.SHOTS[idx - 1]
+        img = transition(tin, core(idx - 1, prev["d"] + tl), img, k)
     # intro brand over the opening shot, end logo over the quality-check shot
     img = brand_band(img, 0.15, E.TITLE_LOCK, E.TITLE_LOCK + 1.6, t, H * 0.45)
     img = brand_band(img, E.LOGO_IN, E.LOGO_HIT, None, t, H * 0.24, big=118, sub_seed=7)
-    img = callout(img, t)
+    img = step_label(img, t)
     # end: fade to warm white, not black
     img = comp(img, np.full((H, W, 1), eio(prog(t, E.TOTAL - 0.7, E.TOTAL - 0.03)), np.float32), PAPER)
     img = add_grain(img, fi)
@@ -446,7 +476,7 @@ def main():
             Image.frombytes("RGB", (W, H), render_frame(f)).save(f"{out}_{f:04d}.jpg", quality=90)
         return
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "15",
+                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-tune", "film", "-profile:v", "high",
                            "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
     with Pool(4, initializer=init, initargs=(fd,)) as pool:
         for n, buf in enumerate(pool.imap(render_frame, range(NFRAMES), chunksize=2)):
