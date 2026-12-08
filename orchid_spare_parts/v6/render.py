@@ -131,21 +131,15 @@ GRAIN = [np.random.default_rng(s).normal(0, 1, (H // 2, W // 2)).astype(np.float
 
 
 def grade(img):
-    r, g, b = img[..., 0], img[..., 1], img[..., 2]
-    y = r * 0.3 + g * 0.6 + b * 0.1
-    y = np.clip((y - 0.06) * 1.18, 0, 1)
-    y = y * y * (3 - 2 * y) * 0.55 + y * 0.45            # strong filmic S
-    redness = np.clip((r - np.maximum(g, b) - 0.12) * 4.5, 0, 1)
-    mono = np.stack([y * 1.0, y * 0.985, y * 0.96], -1)  # faint warm silver tone
-    keep = RED * (0.5 + 0.9 * y[..., None]) * 1.2
-    return np.clip(mono * (1 - redness[..., None]) + keep * redness[..., None], 0, 1)
+    """original colour tone kept as shot (no B&W / colour shift)"""
+    return np.clip(img, 0, 1)
 
 
-def halation(img, k=0.3):
+def halation(img, k=0.12):
     s = np.asarray(Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).resize((270, 480), Image.BILINEAR)).astype(np.float32) / 255
     hl = np.clip((s.max(2, keepdims=True) - 0.78) / 0.22, 0, 1) ** 2
     bl = Image.fromarray((hl[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7)).resize((W, H), Image.BILINEAR)
-    return img + (np.asarray(bl).astype(np.float32) / 255)[..., None] * k * np.array([1.0, 0.55, 0.45], np.float32)
+    return img + (np.asarray(bl).astype(np.float32) / 255)[..., None] * k * np.array([1.0, 1.0, 1.0], np.float32)
 
 
 def frame_for(i, t, extra_s=1.0):
