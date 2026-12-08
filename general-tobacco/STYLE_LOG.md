@@ -78,5 +78,22 @@ different (grade, typography motion, transitions, music genre, pacing).
 - Music: 110 BPM A-minor modern cinematic electronic — felt piano + pluck arp intro, four-on-the-floor kick, claps,
   offbeat hats, sidechained supersaw chords, sub bass, pluck lead; chord stabs on cuts, impact chord on the logo.
 
+## v5 — "WHITE CARD" (2026-12-08)
+- Source: ROYAL pack line → carton stacking/sealing → collection → case packing → box taping (38.4 s @ 29.97) → 37.2 s.
+  Whole process kept (hands included, per v4 feedback); removed only the source's dark fade and a third-party
+  end card ("Orchid Tabacco Dubai") from 35.3 s on.
+- Labels (red theme, 1–2 words): PACK FEED, PACK GROUPING, CARTON STACKING, CARTON SEALING, CARTON OUTFEED,
+  COLLECTION, CASE PACKING, BOX SEALING — white pill with red square bullet, red Inter Display Black word revealed
+  by a travelling red wipe bar; pill springs open from the centre and collapses on exit.
+- Signature transition: next shot arrives as a white-bordered rounded photo card, tilted (-8°), rising from below over
+  a softly blurred push of the outgoing shot, then expands to full frame. Also 3-strip staggered split (alternate
+  up/down), light zoom push, beat cuts with a tiny settle. All bright.
+- Intro / end logo: floating white card (3D tilt-in, spring), red GENERAL / TOBACCO letters rise one by one,
+  red rule draws, KARACHI tracks in; end fades to white.
+- Grade: clean gallery-white, gentle contrast, rich product red, slightly warm. Same quality pipeline as v4 RED 2.
+- Music: 100 BPM D-major orchestral pop — piano 8th pulse, pizzicato ostinato, marimba hook, strings, soft kick/clap/
+  shaker, timpani/toms. Card transitions = marimba run, splits = 3 staggered pizz notes, zoom = tom fill + timpani,
+  cuts = piano stab + kick; logo = tom run, breath, full chord + timpani + bells.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, neon/cyber night look with synthwave, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
