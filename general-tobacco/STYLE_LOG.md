@@ -95,5 +95,21 @@ different (grade, typography motion, transitions, music genre, pacing).
   shaker, timpani/toms. Card transitions = marimba run, splits = 3 staggered pizz notes, zoom = tom fill + timpani,
   cuts = piano stab + kick; logo = tom run, breath, full chord + timpani + bells.
 
+## v6 — "LAUNCH" (HLP 250) (2026-12-09)
+- Source HLP-250.MOV (22.4 s, 1080x1920 HEVC) is an already-edited reel: baked-in glitch, neon edge, black and
+  zoom-blur transitions, plus operators on the floor. Client asked to remove the human element again.
+  Used only clean, people-free frame ranges (~8 s total), dropped the wide line shot (operators) and the HLP front
+  wide (person behind the screen); reframed two shots; optical-flow slow-mo (0.2–0.5x) per shot via prep.py; re-ordered
+  to the packing process → 20 s.
+- Product-launch look: intro = giant HLP / 250 type with the machine running inside the letters on white, red outline +
+  soft shadow, "GENERAL TOBACCO · KARACHI" line; type zooms through to full frame.
+- Labels (1–2 words, red theme): HOPPER, COLLATION, FOIL FEED, BLANK FEED, PACK FORMING, FOLDING, DISCHARGE —
+  frosted-glass plate, red bracket, red Black-weight word sliding in letter by letter.
+- Transitions: next process word in giant type as a window that scales open ("type"), 8-band shutter slices with red
+  leading edges, frosted-glass band sweep, beat cuts, bright freeze on the finished packs.
+- End: hero still of the CLASSIC packs with push-in, frosted card logo; fade to white.
+- Music: 120 BPM G-major precision-pulse — mechanical 16th ticks, metallic clacks, FM glass bells, sequenced bass,
+  maj9 pads, kick/clap. Slices = 8 rising ticks, type reveals = reversed bell into a hit, glass = FM gliss.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, neon/cyber night look with synthwave, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
