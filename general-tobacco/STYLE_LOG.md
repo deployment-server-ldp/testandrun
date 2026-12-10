@@ -111,5 +111,21 @@ different (grade, typography motion, transitions, music genre, pacing).
 - Music: 120 BPM G-major precision-pulse — mechanical 16th ticks, metallic clacks, FM glass bells, sequenced bass,
   maj9 pads, kick/clap. Slices = 8 rising ticks, type reveals = reversed bell into a hit, glass = FM gliss.
 
+## v7 — "SPLIT PANEL" (2026-12-10)
+- Source: "Cigarette Manufacturers Driving Industrial Production Excellence" (64.3 s, 720p): exterior, lobby, plaque,
+  brand displays (Patriot, Bosqu, Royal Oak/GIG), then a packer line. Skipped the source's teaser montage, its
+  dip-to-black transitions and its end card. People removed: portrait photo and wide hall dropped; lobby, hopper and
+  CLASSIC-strip shots reframed. → 40.3 s.
+- NEW CLIENT RULE: "color theme change na ho video ki" — keep the footage's own colours: no grade, no vignette, no grain.
+- Kinetic headline from the video title: DRIVING / INDUSTRIAL / PRODUCTION / EXCELLENCE, each word on a beat in a
+  marker block (white blocks with red words, last word red block), small GENERAL TOBACCO KARACHI tag above.
+- Labels (top-left, stacked red marker blocks, white Black-weight words): OUR BRANDS, HOPPER FEED, COLLATION,
+  FOIL WRAPPING, INNER FRAME, BLANK FEED, PACK FORMING, DISCHARGE.
+- Signature transition: frame flips in three vertical panels (staggered 3D card flips over white gutters, red hairlines).
+  Also parallax push, half-split slide, beat cuts with a tiny settle. End logo in red marker blocks; fade to white.
+- Music: 140 BPM A-major driving cinematic pop-rock — Karplus-Strong palm-muted guitar 8ths + strums, piano, bass,
+  kick/snare/hats/toms/crash, string pad. Headline words on piano stabs; each panel flip = three staggered strums;
+  push = tom, split = snare flam, cut = kick; logo = tom run + big strummed chord.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, neon/cyber night look with synthwave, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
