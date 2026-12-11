@@ -41,7 +41,7 @@ _S = [
     ("strip",   1578, 1612, 4, "cut",    "BLANK FEED",    ((0.38, 0.60, 1.45), (0.38, 0.58, 1.40))),
     ("curve",   1635, 1680, 4, "panels", "PACK FORMING",  ((0.5, 0.5, 1.00), (0.5, 0.5, 1.05))),
     ("turret",  1704, 1752, 4, "push",   "PACK FORMING",  ((0.5, 0.5, 1.04), (0.5, 0.5, 1.00))),
-    ("discharge", 1776, 1852, 8, "panels", "DISCHARGE",   ((0.5, 0.5, 1.00), (0.5, 0.48, 1.07))),
+    ("discharge", 1776, 1852, 8, "panels", None,          ((0.5, 0.5, 1.00), (0.5, 0.48, 1.07))),
 ]
 SHOTS = []
 _b = 0
@@ -51,7 +51,7 @@ for i, (name, f0, f1, nb, tin, lab, crop) in enumerate(_S):
 TOTAL_BEATS = _b
 TOTAL = TOTAL_BEATS * BEAT
 
-HEADLINE = ["DRIVING", "INDUSTRIAL", "PRODUCTION", "EXCELLENCE"]
+HEADLINE = []   # client: no opening headline
 HEAD_BEATS = [0.15, 1.0, 2.0, 3.0]     # each word lands on a beat
 HEAD_OUT = 7.3 * BEAT
 LOGO_IN = SHOTS[-1]["t0"] + 2 * BEAT

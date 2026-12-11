@@ -127,5 +127,10 @@ different (grade, typography motion, transitions, music genre, pacing).
   kick/snare/hats/toms/crash, string pad. Headline words on piano stabs; each panel flip = three staggered strums;
   push = tom, split = snare flam, cut = kick; logo = tom run + big strummed chord.
 
+## v7.1 — revision of v7 (2026-12-11)
+- Client: process captions go at the BOTTOM (near the footer), not top. Opening headline (DRIVING / INDUSTRIAL /
+  PRODUCTION / EXCELLENCE) removed. Last DISCHARGE label removed (end logo only).
+  → Standing preference: labels bottom-left; no title/headline text at the start unless asked.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, neon/cyber night look with synthwave, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.

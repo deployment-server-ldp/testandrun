@@ -224,7 +224,7 @@ def marker_word(img, text, x, yb, size, t, t_out=None, g=None, align="l", fnt=F_
 
 
 def headline(img, g):
-    if g > E.HEAD_OUT + 0.6:
+    if not E.HEADLINE or g > E.HEAD_OUT + 0.6:   # client removed the opening headline
         return img
     size = 104
     x, y0 = 70, H * 0.30
@@ -260,7 +260,8 @@ def label(img, sh, g):
         return img
     words = text.split(" ")
     size = 84
-    x, y = 64, 230
+    step = size * 0.73 + 52
+    x, y = 64, H * 0.835 - (len(words) - 1) * step     # bottom-left, last line sits just above the footer area
     for j, w in enumerate(words):
         img = marker_word(img, w, x, y + j * (size * 0.73 + 52), size, g - t_in, t_out + 0.06 * j, g,
                           delay=0.12 * j)
