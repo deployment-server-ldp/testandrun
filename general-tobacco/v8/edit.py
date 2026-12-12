@@ -41,16 +41,18 @@ _S = [
     ("conveyor", 1, None, "iris",  "CONVEYING",        ((0.5, 0.5, 1.04), (0.5, 0.5, 1.00)), (0.5, 0.40)),
     ("closeup",  1, None, "cut",   "CONVEYING",        ((0.5, 0.5, 1.00), (0.5, 0.5, 1.04)), (0.5, 0.5)),
     ("belt",     1, None, "clock", "QUALITY CHECK",    ((0.5, 0.5, 1.04), (0.5, 0.5, 1.00)), (0.5, 0.5)),
-    ("whip",     1, None, "cut",   "QUALITY CHECK",    ((0.5, 0.5, 1.00), (0.5, 0.5, 1.03)), (0.5, 0.5)),
+    ("whip_raw", 1, None, "cut",   "QUALITY CHECK",    ((0.5, 0.5, 1.00), (0.5, 0.5, 1.03)), (0.5, 0.5)),
     ("cello",    1, None, "iris",  "CELLO WRAPPING",   ((0.5, 0.5, 1.00), (0.5, 0.5, 1.05)), (0.64, 0.30)),
     ("sealing",  1, None, "zoom",  "HEAT SEALING",     ((0.5, 0.5, 1.05), (0.5, 0.5, 1.00)), (0.5, 0.5)),
     ("carton",   1, None, "clock", "CARTON PACKING",   ((0.5, 0.5, 1.00), (0.5, 0.5, 1.05)), (0.5, 0.5)),
     ("case",     1, None, "zoom",  "CASE PACKING",     ((0.5, 0.5, 1.04), (0.5, 0.5, 1.00)), (0.5, 0.5)),
-    ("stock",    1, None, "iris",  "READY STOCK",      ((0.5, 0.5, 1.00), (0.5, 0.5, 1.04)), (0.5, 0.5)),
+    ("stock_slow", 1, None, "iris",  "READY STOCK",      ((0.5, 0.5, 1.00), (0.5, 0.5, 1.04)), (0.5, 0.5)),
     ("hero_slow", 1, None, "clock", None,              ((0.5, 0.5, 1.00), (0.5, 0.47, 1.06)), (0.5, 0.5)),
 ]
 SRC_LEN = {s[0]: s[2] - s[1] + 1 for s in SEGMENTS}
-SRC_LEN["hero_slow"] = 145          # hero re-timed to 0.6x with motion interpolation (prep_slow)
+SRC_LEN["hero_slow"] = 142          # hero re-timed to 0.6x with motion interpolation
+SRC_LEN["whip_raw"] = 58           # fast packs: interpolation ghosted, keep the original frames
+SRC_LEN["stock_slow"] = 77         # steady first 34 frames at 0.42x (the rest is a blurred swing)
 
 SHOTS = []
 _b = 0.0

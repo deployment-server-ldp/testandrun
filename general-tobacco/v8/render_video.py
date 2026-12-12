@@ -130,7 +130,7 @@ def ring_mask(cx, cy, r, w, soft=1.2):
 
 
 def transition(kind, A_fn, B_fn, k, foc):
-    n = E.TDUR[kind]
+    n = max(1, E.TDUR[kind])
     q = prog(k, 0, n)
     fx, fy = foc[0] * W, foc[1] * H
     if kind == "cut":
@@ -285,9 +285,9 @@ def put(img, rgba, top):
 def label(img, g):
     for n, (text, i0, i1) in enumerate(E.GROUPS):
         first, last = E.SHOTS[i0], E.SHOTS[i1]
-        lead = {"iris": 0.40, "clock": 0.40, "zoom": 0.25, "open": 0.55}.get(first["tin"], 0.12)
+        lead = {"iris": 0.22, "clock": 0.22, "zoom": 0.18, "open": 0.45}.get(first["tin"], 0.12)
         t_in = first["t0"] + lead
-        t_out = last["t0"] + last["d"] - 0.42
+        t_out = last["t0"] + last["d"] - 0.12            # rewinds through the next transition
         if not (t_in <= g < t_out + 0.5):
             continue
         rgba, top = tape_layer(text, f"{n + 1:02d}", 64 + 56, int(H * 0.865), g - t_in, t_out, g)
@@ -308,7 +308,7 @@ def end_logo(img, g):
     # KARACHI: white tape with red word, unspools under the main tape on the logo hit
     t2 = g - E.LOGO_HIT
     if t2 > 0:
-        f2 = font(F_XB, 44)
+        f2 = font(F_XB, 54)
         tw = f2.getlength("KARACHI")
         q = eoc(prog(t2, 0.0, 0.45))
         x0 = cx + R + 10
@@ -316,13 +316,13 @@ def end_logo(img, g):
         lay = Image.new("RGBA", (W * SS, 120 * SS), (0, 0, 0, 0))
         d = ImageDraw.Draw(lay)
         y_top = int(H * 0.13) + 52 + 14
-        d.rounded_rectangle((x0 * SS, 10 * SS, (x0 + bw) * SS, 80 * SS), radius=8 * SS, fill=(253, 252, 250, 255))
+        d.rounded_rectangle((x0 * SS, 6 * SS, (x0 + bw) * SS, 86 * SS), radius=8 * SS, fill=(253, 252, 250, 255))
         T = Image.new("L", lay.size, 0)
         rise = (1 - eoc(prog(t2, 0.1, 0.5))) * 30
-        ImageDraw.Draw(T).text(((x0 + 24) * SS, (45 + 16 + rise) * SS), "KARACHI", font=font(F_XB, 44 * SS), fill=255,
+        ImageDraw.Draw(T).text(((x0 + 24) * SS, (46 + 20 + rise) * SS), "KARACHI", font=font(F_XB, 54 * SS), fill=255,
                                anchor="ls")
         clip = Image.new("L", lay.size, 0)
-        ImageDraw.Draw(clip).rectangle((x0 * SS, 14 * SS, (x0 + bw - 6) * SS, 76 * SS), fill=255)
+        ImageDraw.Draw(clip).rectangle((x0 * SS, 10 * SS, (x0 + bw - 6) * SS, 82 * SS), fill=255)
         T = Image.fromarray((np.asarray(T, np.uint16) * np.asarray(clip, np.uint16) // 255).astype(np.uint8))
         lay.paste(RED8 + (255,), (0, 0), T)
         lay = lay.resize((W, 120), Image.LANCZOS)

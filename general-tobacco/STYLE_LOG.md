@@ -132,5 +132,24 @@ different (grade, typography motion, transitions, music genre, pacing).
   PRODUCTION / EXCELLENCE) removed. Last DISCHARGE label removed (end logo only).
   → Standing preference: labels bottom-left; no title/headline text at the start unless asked.
 
+## v8 — "REEL TO REEL" (2026-12-12)
+- Source: "Cigarette Manufacturers Process" (56.2 s, 1080x1920, hand-held, silent) — Patriot Gold line from maker
+  bobbin to pack in hand. Client: show the full reel, KEEP the people this time, no colour-theme change (only fix),
+  fix the shaky hand.
+- Fixes: the source had duplicated frames (stutter) in every shot -> removed and re-timed with motion interpolation;
+  every shot stabilised with 2-pass vid.stab (static optimal zoom, no borders). Fast-pack shot kept on original frames
+  (interpolation ghosted); pallet shot uses its steady part in slow motion; hero pack shot at 0.6x for the logo.
+  Per-shot neutral colour correction (white balance from greys, black/white point, exposure) — no grade. Output
+  tagged bt709. → 50.3 s.
+- Labels (bottom-left): red reel badge with step number 01–14 spins in and unspools a red film tape (perforations)
+  with the process: CIGARETTE MAKING, CIGARETTE FLOW, TRAY FILLING, PACKER HOPPER, FOIL WRAPPING, BLANK FEED,
+  PACK FORMING, CONVEYING, QUALITY CHECK, CELLO WRAPPING, HEAT SEALING, CARTON PACKING, CASE PACKING, READY STOCK.
+- Transitions: iris opening out of a reel hub (red rim + white hairline, spin settle), clock wipe with red hand and
+  hub, zoom-through with radial streak, beat cuts with micro punch. End: GENERAL TOBACCO tape + KARACHI white tape over
+  the Patriot pack; fade to white.
+- Music: 118 BPM Bb nu-disco/funk — four-on-the-floor, claps, off-beat hats, octave bass, Karplus-Strong funk guitar
+  16ths, FM Rhodes, strings, synth brass. Iris = brass chord + crash, clock = brass fall + Rhodes run, zoom = brass stab
+  + sub, cut = guitar chop + kick. Snare-roll break into a brass drop; logo on brass hit + impact.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, neon/cyber night look with synthwave, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
