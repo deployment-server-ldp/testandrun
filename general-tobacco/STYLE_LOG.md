@@ -151,5 +151,23 @@ different (grade, typography motion, transitions, music genre, pacing).
   16ths, FM Rhodes, strings, synth brass. Iris = brass chord + crash, clock = brass fall + Rhodes run, zoom = brass stab
   + sub, cut = guitar chop + kick. Snare-roll break into a brass drop; logo on brass hit + impact.
 
+## v9 — "LINE & TAG" (2026-12-14)
+- Source: "Zaawansowana Maszyna Do Pakowania Papierosów" (47.3 s, 720x1280, five long hand-held moves): packer hopper,
+  packing machine, pack conveyor, cartoner, carton output. Footage from the sister company (Orchid Tobacco Dubai):
+  client confirmed; their end card dropped, brand on screen = General Tobacco Karachi only. People kept.
+- Fixes: each move stabilised (2-pass vid.stab; source was already fairly steady); per-shot neutral colour correction
+  only; 720p upscaled with LANCZOS + light unsharp; bt709-tagged output. Full reel kept: the long moves are cut
+  inside on the beat with reframed cut-ins on details instead of being trimmed. → 41.6 s.
+- Concept: the line as a transit map. Red track along the bottom with six stations; a carriage dot rides to the next
+  station at each process; the process name hangs from the station on a red tag that drops and swings to rest
+  (damped pendulum + 3D turn). Labels: HOPPER FEED, PACK FORMING, PACK TRANSFER, PACK GROUPING, CARTONING,
+  CARTON OUTPUT.
+- Transitions: card grows out of the station dot into the next shot (rounded tag -> full frame, old shot pushes in
+  behind), conveyor slide with parallax and red seam, 18° diagonal red line wipe, beat cut-ins with micro punch.
+  End: red rail with GENERAL TOBACCO tag and a white KARACHI tag chained below, both swinging; fade to white.
+- Music: 92 BPM C-minor cinematic hip-hop — boom-bap kick/snare/clap, 16th hats with triplet rolls, gliding 808,
+  felt-piano motif, pizzicato ostinato, string pad, orchestral hits (brass + strings + timpani + sub). Card = orchestral
+  hit, conveyor = pizzicato run into snare, line = piano chord + crash, cut-ins = kick + 808; logo on timpani roll + hit.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, neon/cyber night look with synthwave, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
