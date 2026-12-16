@@ -28,8 +28,8 @@ _S = [
     ("hopper",   1, None, "open",  "HOPPER FEED",    ((0.5, 0.5, 1.00), (0.5, 0.5, 1.05))),
     ("drum",     1, None, "whip",  "COLLATION",      ((0.5, 0.5, 1.05), (0.5, 0.5, 1.00))),
     ("arm",      1, None, "cube",  "INNER FRAME",    ((0.5, 0.5, 1.00), (0.5, 0.5, 1.05))),
-    ("hmi",      1, None, "whip",  "CONTROL PANEL",  ((0.5, 0.42, 1.04), (0.5, 0.42, 1.00))),
-    ("blanks",   1, None, "cube",  "BLANK FEED",     ((0.5, 0.5, 1.00), (0.5, 0.5, 1.04))),
+    ("hmi",      1, None, "whip",  None,  ((0.5, 0.42, 1.04), (0.5, 0.42, 1.00))),
+    ("blanks_slow", 1, None, "cube",  "BLANK FEED",     ((0.5, 0.5, 1.00), (0.5, 0.5, 1.04))),
     ("pull",     1, None, "whip",  "INNER FRAME",    ((0.5, 0.5, 1.04), (0.5, 0.5, 1.00))),
     ("foil",     1, 140,  "cube",  "FOIL WRAPPING",  ((0.5, 0.5, 1.00), (0.5, 0.5, 1.05))),
     ("foil",     141, None, "punch", "FOIL WRAPPING", ((0.45, 0.55, 1.22), (0.47, 0.55, 1.16))),
@@ -51,7 +51,8 @@ _S = [
     ("cases_slow", 1, None, "cube", None,            ((0.5, 0.55, 1.00), (0.5, 0.58, 1.07))),
 ]
 SRC_LEN = {s[0]: s[2] - s[1] + 1 for s in SEGMENTS}
-SRC_LEN["cases_slow"] = 115          # final stacked cases re-timed to 0.45x for the logo
+SRC_LEN["blanks_slow"] = 62         # fast pan over the blanks at 0.6x so the label can be read
+SRC_LEN["cases_slow"] = 97          # steady end of the stacked cases re-timed to 0.27x for the logo
 
 SHOTS = []
 _b = 0.0

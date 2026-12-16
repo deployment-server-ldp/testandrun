@@ -169,5 +169,22 @@ different (grade, typography motion, transitions, music genre, pacing).
   felt-piano motif, pizzicato ostinato, string pad, orchestral hits (brass + strings + timpani + sub). Card = orchestral
   hit, conveyor = pizzicato run into snare, line = piano chord + crash, cut-ins = kick + 808; logo on timpani roll + hit.
 
+## v10 — "SPLIT-FLAP" (2026-12-16)
+- Source: "Cigarette Manufacturers Process" (77.6 s, 1080x1920 HEVC, hand-held, 22 shots) — Golden Bay Gold line:
+  hopper, collation drum, inner frame, control panel, blanks, foil, pack forming, cello turret, quality check,
+  transfer, heat sealing, cartoner, case packing, finished packs, pack in hand, stacked cases. People kept.
+- Fixes: source duplicated frames removed + motion-interpolated re-time; every shot stabilised with stronger
+  smoothing (client: hand shaking a lot); per-shot neutral colour correction only; bt709 output. Fast pan over the
+  blanks slowed to 0.6x so its label can be read; end on the steady part of the stacked cases at 0.27x. → 68.8 s.
+- Labels (bottom-left): red split-flap tiles, one tile per letter, each flips once (no character cycling):
+  HOPPER FEED, COLLATION, INNER FRAME, BLANK FEED, FOIL WRAPPING, PACK FORMING, CELLO WRAPPING, QUALITY CHECK,
+  PACK TRANSFER, HEAT SEALING, CARTON PACKING, CASE PACKING, FINISHED PACKS, GOLDEN BAY. Control-panel shot unlabelled.
+- Transitions: true 3D cube turn in perspective (section changes, red edge line, gentle side light), speed-ramped whip
+  with real horizontal motion blur, beat cut-ins on details. End: GENERAL / TOBACCO on large red flap tiles,
+  KARACHI on white tiles with red letters; fade to white.
+- Music: 174 BPM D-minor liquid drum & bass — two-step breaks, ride + shaker, sub bass, Rhodes, plucked arpeggio,
+  string pad, piano top line. Cube = snare fill into crash + sub + piano chord, whip = tom pickup into kick + crash,
+  cut-ins = kick + snare; logo on snare roll + impact + chord.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, neon/cyber night look with synthwave, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.

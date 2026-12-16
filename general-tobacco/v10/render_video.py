@@ -297,7 +297,7 @@ def label(img, g):
         first, last = E.SHOTS[i0], E.SHOTS[i1]
         lead = {"cube": 0.45, "open": 0.55, "whip": 0.28}.get(first["tin"], 0.10)
         t_in = first["t0"] + lead
-        t_out = last["t0"] + last["d"] - 0.30 - 0.021 * len(text)
+        t_out = last["t0"] + last["d"] - 0.15 - 0.02 * len(text)
         if not (t_in <= g < t_out + 0.6):
             continue
         img = flap_row(img, text, 60, H * 0.835, g - t_in, t_out, g)
