@@ -203,5 +203,13 @@ different (grade, typography motion, transitions, music genre, pacing).
   vibrato saw lead. Fold = tom fill into gated snare + crash + sub, split = bright arp stab + crash, cut-in =
   kick + snare; logo on snare roll + impact + F#m chord.
 
+- Rev 2 (client: "not a good music, transitions too quick, captions too bad and fast"): re-cut at 90 BPM to 34 s;
+  every shot motion-interpolated slow-mo (0.39–0.84x, slow.py) so each holds 1.3–4 s; fold/slice now 2 beats (1.33 s)
+  centred on bar downbeats; punch zooms → clean hard cuts on beats. Labels redesigned: solid brand-red block wipes in,
+  bold white word rises into it, held for the whole shot, slow exit before the next transition. Logo animation slowed.
+  Music replaced: 90 BPM D-major cinematic corporate — felt-piano ostinato, string ensemble + legato string melody,
+  warm bass, soft kick/shaker/clap building in 3 steps; each transition = chord change + low boom + soft cymbal on the
+  downbeat, cuts = piano accent; logo resolves to D. (The synthwave score was rejected — avoid synthwave for this client.)
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.

@@ -1,7 +1,8 @@
-"""Score for v11 "FOLD & RULE": 105 BPM synthwave in F# minor (F#m - D - A - E), gated snare, saw arps, analog pads.
-Driving 8th saw bass, 16th saw/pulse arpeggio, gated-reverb snare, analog pads and a vibrato saw lead.
-Page-folds land on a tom fill into gated snare + crash + sub, diagonal splits on a bright arp stab + crash,
-cut-ins on kick + snare. No whooshes, no risers. Logo on impact + big F#m chord.  usage: python3 render_audio.py OUT.wav"""
+"""Score for v11 "FOLD & RULE" (rev 2): 90 BPM cinematic corporate in D major — felt-piano ostinato, string
+ensemble, warm bass, soft percussion that builds in three steps, a legato string melody in the full section.
+Every page-fold / slice lands on a bar downbeat with a chord change, a low cinematic boom and a soft cymbal; hard cuts
+fall on beats with a piano accent. No whooshes, no risers. Logo: resolves to D on an impact.
+usage: python3 render_audio.py OUT.wav"""
 import math
 import sys
 
@@ -268,152 +269,193 @@ def shaker(g=1.0):
 
 
 
-# ---------------------------------------------------------------- v11 instruments
+# ---------------------------------------------------------------- v11 rev 2 instruments
 
-def gsnare(g=1.0):
-    """80s gated-reverb snare: body + noise, a dense short reverb cut hard at ~0.28 s."""
-    t = tt(0.45)
-    body = np.sin(2 * np.pi * 190 * t * (1 + 0.4 * np.exp(-t * 40))) * np.exp(-t * 22)
-    nz = bp(rng.standard_normal(len(t)), 900, 7000) * np.exp(-t * 9)
-    tail = bp(rng.standard_normal(len(t)), 600, 6000) * 0.55
-    gate = np.clip((0.28 - t) / 0.03, 0, 1)
-    s = body * 0.7 + nz * 0.6 + tail * gate
-    return np.tanh(s * 1.3) * g * 0.8
-
-
-def sawbass(m, d, g=1.0):
+def piano(m, d=3.0, vel=0.7):
+    """grand-ish piano: inharmonic partials, two detuned strings per partial, velocity-dependent brightness"""
     t = tt(d)
     f = mtof(m)
-    s = saw(f, t) + 0.5 * saw(f * 1.005, t, 0.3)
-    s = lp(s, 1200, 2) * np.clip(t / 0.004, 0, 1) * np.clip((d - t) / 0.02, 0, 1)
-    return np.tanh(s * 1.5) * g * 0.5
-
-
-def arp(m, d=0.16, g=1.0, cut=2600):
-    t = tt(d + 0.05)
-    f = mtof(m)
-    s = saw(f, t) * 0.6 + np.sign(np.sin(2 * np.pi * f * t)) * 0.3
-    s = lp(s, cut, 2) * env(t, 0.003, 9.0)
-    return s * g * 0.35
-
-
-def lead_note(m, d, g=1.0):
-    t = tt(d + 0.3)
-    vib = 1 + 0.004 * np.sin(2 * np.pi * 5.5 * t) * np.clip((t - 0.25) / 0.3, 0, 1)
-    f = mtof(m)
-    ph = np.cumsum(f * vib) / SR
-    s = (2 * (ph % 1) - 1) * 0.5 + (2 * ((ph * 1.003) % 1) - 1) * 0.5
-    s = lp(s, 3200, 2) * np.clip(t / 0.02, 0, 1) * np.clip((d + 0.3 - t) / 0.3, 0, 1)
-    return s * g * 0.3
-
-
-def build():
-    drums, music, lead, fx = buf(), buf(), buf(), buf()
-    nb = int(math.ceil(HIT / B))
-    for s16 in range(nb * 4):
-        t = s16 * B / 4
-        if t >= HIT - 1e-6:
+    Bk = 0.00035
+    s = np.zeros((len(t), 2))
+    nk = 12 if f < 600 else 7
+    for k in range(1, nk + 1):
+        fk = f * k * math.sqrt(1 + Bk * k * k)
+        if fk > 16000:
             break
-        root, ch = chord_at(t)
-        pos = s16 % 16
-        bar = s16 // 16
-        full = INTRO <= t < LAST + 2 * B
-        if t >= INTRO * 0.5 and t < LAST + 2 * B:
-            if pos in (0, 8) or (pos == 10 and bar % 2):
-                place(drums, kick(1.0 if full else 0.7), t)
-            if pos in (4, 12) and full:
-                place(drums, gsnare(0.85), t)
-            if pos % 2 == 0:
-                place(drums, hat(False, 0.35 if pos % 4 else 0.5), t, pan=-0.25)
-            if pos in (6, 14) and full:
-                place(drums, hat(True, 0.2), t, pan=0.25)
-        # driving 8th saw bass
-        if pos % 2 == 0 and t >= INTRO * 0.5:
-            m = root + (12 if pos in (6, 14) else 0)
-            place(music, sawbass(m, B / 2 * 0.85, 0.9 if full else 0.6), t)
-        # 16th arpeggio
-        if full or t < INTRO:
-            m = ch[ARP[pos % 8]] + 12
-            place(music, arp(m, 0.16, 0.55 if full else 0.35, 2200 + 900 * (pos % 4 == 0)), t,
-                  pan=0.35 * math.sin(pos * 0.8))
-    # analog pad every bar, lead melody once the drums are in
-    mel = [(0, 73, 2), (2, 76, 1), (3, 78, 1), (4, 76, 3), (7, 73, 1),
-           (8, 74, 2), (10, 73, 1), (11, 69, 1), (12, 71, 4)]
-    for bar in range(0, nb // 4 + 1):
-        t = bar * 4 * B
-        if t >= HIT:
-            break
-        root, ch = chord_at(t)
-        place(music, pad(tuple(m + 12 for m in ch), min(4 * B, HIT - t) + 0.6, 1500), t, 0.5)
-    t = INTRO
-    while t < LOGO_IN - 1e-6:
-        for st, m, d in mel:
-            tn = t + st * B / 2
-            if tn + 0.05 < LOGO_IN:
-                place(lead, lead_note(m, min(d * B / 2, LOGO_IN - tn), 0.8), tn, pan=0.1)
-        t += 8 * B
-    # transitions: the music marks them, no whooshes
-    for s in E.SHOTS:
-        tc, kind = s["t0"], s["tin"]
-        root, ch = chord_at(tc + 0.01)
-        if kind in ("fold", "open"):
-            mid = tc + E.TDUR[kind] / 2 / 30
-            for k, m in enumerate((52, 48, 45, 41)):
-                place(drums, tom(m, 0.45 + 0.12 * k), mid - B + k * B / 4, pan=0.4 - 0.27 * k)
-            place(drums, gsnare(1.0), mid)
-            place(drums, kick(1.1), mid)
-            place(drums, crash(0.55), mid)
-            place(fx, sub(1.2, root - 12 if root > 40 else root), mid, 0.7)
-        elif kind == "split":
-            mid = tc + E.TDUR[kind] / 2 / 30
-            place(drums, crash(0.4), mid)
-            place(drums, kick(0.9), mid)
-            for k, m in enumerate(ch):
-                place(lead, arp(m + 24, 0.5, 0.7, 3800), mid + k * 0.02, pan=-0.3 + 0.2 * k)
-        elif kind == "punch":
-            place(drums, kick(0.9), tc)
-            place(drums, gsnare(0.55), tc)
-    # outro / logo
-    for k in range(4):
-        place(drums, gsnare(0.35 + 0.15 * k), HIT - B + k * B / 4)
-    place(fx, impact(1.2), HIT)
-    place(drums, crash(1.0), HIT)
-    place(drums, kick(1.2), HIT)
-    tail = E.TOTAL - HIT
-    final = (42, 54, 61, 66, 69, 73)
-    env_t = np.exp(-tt(tail + 0.4) * 0.35)[:, None]
-    place(music, pad(tuple(m + 12 for m in final[1:]), tail + 0.4, 2200) * env_t, HIT, 1.3)
-    place(lead, lead_note(78, tail * 0.8, 0.7), HIT + 0.05, pan=0.1)
-    for k, m in enumerate((66, 69, 73, 78)):
-        place(lead, arp(m + 12, 0.4, 0.5, 3000), HIT + B + k * B / 2, pan=-0.3 + 0.2 * k)
-    place(music, sub(3.0, 30), HIT)
-    return drums, reverb(music, 1.8, 0.22), reverb(lead, 2.4, 0.32), reverb(fx, 2.4, 0.2)
+        amp = (1.0 / k ** (1.6 - 0.7 * vel)) * np.exp(-t * (0.7 + 0.45 * k) * (f / 260) ** 0.35)
+        ph = rng.random() * 6.28
+        a = np.sin(2 * np.pi * fk * t + ph)
+        b = np.sin(2 * np.pi * fk * 1.0007 * t + ph * 0.7)
+        s[:, 0] += amp * (a * 0.6 + b * 0.4)
+        s[:, 1] += amp * (a * 0.4 + b * 0.6)
+    ham = lp(rng.standard_normal(len(t)), 1200 + 2000 * vel) * np.exp(-t * 90) * 0.12
+    s += ham[:, None]
+    rel = np.clip((d - t) / 0.25, 0, 1)
+    pan = clamp_((m - 64) / 40.0)
+    s[:, 0] *= 1 - pan * 0.5
+    s[:, 1] *= 1 + pan * 0.5
+    return s * (vel * 0.28) * np.clip(t / 0.002, 0, 1)[:, None] * rel[:, None]
+
+
+def clamp_(x, a=-1.0, b=1.0):
+    return max(a, min(b, x))
+
+
+def strings(ms, d, g=1.0, att=0.7, cut=2600):
+    """string ensemble: 6 detuned saws per note, slow vibrato, soft attack and release, wide stereo"""
+    t = tt(d)
+    s = np.zeros((len(t), 2))
+    for m in ms:
+        for k in range(6):
+            det = (k - 2.5) * 0.045
+            vib = 1 + 0.0035 * np.sin(2 * np.pi * (4.6 + 0.3 * k) * t + rng.random() * 6)
+            fr = mtof(m + det) * vib
+            ph = (np.cumsum(fr) / SR + rng.random()) % 1
+            v = 2 * ph - 1
+            pan = (k - 2.5) / 2.5 * 0.8
+            s[:, 0] += v * (1 - pan) * 0.5
+            s[:, 1] += v * (1 + pan) * 0.5
+    s = hp(lp(s, cut, 2), 140, 1)
+    e = np.clip(t / att, 0, 1) ** 1.5 * np.clip((d - t) / 0.9, 0, 1)
+    return s * e[:, None] * g * 0.11 / max(1, len(ms)) ** 0.5
+
+
+def warm_bass(m, d, g=1.0):
+    t = tt(d)
+    f = mtof(m)
+    v = np.sin(2 * np.pi * f * t) + 0.25 * np.sin(4 * np.pi * f * t) + 0.08 * np.sin(6 * np.pi * f * t)
+    return v * np.clip(t / 0.03, 0, 1) * np.clip((d - t) / 0.3, 0, 1) * np.exp(-t * 0.25) * g * 0.45
+
+
+def felt_kick(g=1.0):
+    return lp(kick(1.0), 2500) * g * 0.8
+
+
+def soft_clap(g=1.0):
+    return lp(clap(1.0), 5000) * g * 0.55
+
+
+def boom(g=1.0):
+    """low cinematic hit: sub drop + dark body + a distant tail (no noise sweep)"""
+    t = tt(2.0)
+    f = 62 * np.exp(-t * 2.0) + 38
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 3.2)
+    body = lp(rng.standard_normal(len(t)), 180) * np.exp(-t * 10) * 1.2
+    th = tom(38, 0.6)
+    s[: len(th)] += th * 0.5
+    return np.tanh((s + body) * 1.2) * g * 0.8
+
+
+def soft_cym(g=1.0):
+    return lp(crash(1.0), 9000) * g * 0.7
 
 
 # ---------------------------------------------------------------- arrangement
 
-# F#m - D - A - E  (root, chord tones)
-PROG = [(30, (54, 57, 61, 64)), (26, (50, 54, 57, 61)), (33, (52, 57, 61, 64)), (28, (52, 56, 59, 64))]
-ARP = [0, 1, 2, 3, 2, 1, 3, 2]
-LOGO_IN, HIT = E.LOGO_IN, E.LOGO_HIT
-INTRO = E.SHOTS[1]["t0"]
-LAST = E.SHOTS[-1]["t0"]
+# voicings: (bass midi, piano voicing)
+D_ = (38, (62, 66, 69, 73, 76))
+Bm = (35, (59, 62, 66, 69, 74))
+G_ = (31, (59, 62, 66, 67, 71))
+Asus = (33, (57, 62, 64, 69, 71))
+A_ = (33, (57, 61, 64, 69, 73))
+CH = [D_, Bm, G_, Asus, D_, Bm, G_, A_, D_, G_, A_, D_, D_]
+OST = [0, 2, 1, 3, 2, 4, 3, 2]
+MEL = {4: [(0, 78, 2), (2, 81, 2)], 5: [(0, 78, 3), (3, 76, 1)], 6: [(0, 74, 2), (2, 76, 1), (3, 78, 1)],
+       7: [(0, 76, 4)], 8: [(0, 81, 2), (2, 78, 2)], 9: [(0, 83, 2), (2, 81, 1), (3, 79, 1)],
+       10: [(0, 79, 1), (1, 78, 1), (2, 76, 2)]}
+OFF = B                                         # downbeats sit one beat in (transitions are centred on them)
+LOGO_BAR = 11
 
 
-def chord_at(t):
-    return PROG[int((t / B + 1e-6) // 4) % 4]
+def bar_t(b):
+    return OFF + 4 * b * B
+
+
+def build():
+    piano_, strs, bass, drums, fx = buf(), buf(), buf(), buf(), buf()
+    nbar = int((E.TOTAL - OFF) / (4 * B)) + 1
+    # pickup
+    place(piano_, piano(69, 2.0, 0.45), 0.0)
+    for b in range(nbar):
+        t0 = bar_t(b)
+        if t0 >= E.TOTAL:
+            break
+        root, v = CH[min(b, len(CH) - 1)]
+        if b >= LOGO_BAR:
+            break
+        intro, build_, full = b < 3, 3 <= b < 7, b >= 7
+        # piano ostinato (8ths), dynamics follow the section
+        for k in range(8):
+            vel = (0.42 if intro else 0.5 if build_ else 0.55) + (0.12 if k in (0, 4) else 0)
+            m = v[OST[k]] + (12 if full and k % 2 else 0)
+            place(piano_, piano(m, 1.6, vel), t0 + k * B / 2)
+        place(piano_, piano(root + 12, 3.0, 0.5), t0)                   # left hand
+        # strings pad / low strings
+        place(strs, strings(v[:4], 4 * B + 0.6, 0.6 if intro else 0.9, att=1.0 if intro else 0.5), t0)
+        if b >= 1:
+            place(strs, strings((root + 12, root + 19), 4 * B + 0.5, 0.7, att=0.4, cut=1200), t0)
+        # bass
+        if b >= 3:
+            place(bass, warm_bass(root, 2 * B, 1.0), t0)
+            place(bass, warm_bass(root, 1.5 * B, 0.8), t0 + 2.5 * B)
+        # melody
+        for st, m, dn in MEL.get(b, []):
+            place(strs, strings((m,), dn * B + 0.35, 1.4 if full else 1.0, att=0.18, cut=3800), t0 + st * B)
+            if full:
+                place(piano_, piano(m + 12, 2.0, 0.42), t0 + st * B)
+        # percussion
+        for k in range(8):
+            tk = t0 + k * B / 2
+            if build_ or full:
+                if k in (0, 4) or (full and k == 3):
+                    place(drums, felt_kick(0.75 if build_ else 0.9), tk)
+                place(drums, shaker(0.35 if k % 2 else 0.22), tk, pan=0.3)
+            if full:
+                if k in (2, 6):
+                    place(drums, soft_clap(0.7), tk)
+                place(drums, hat(False, 0.25 if k % 2 else 0.35), tk + B / 4, pan=-0.3)
+        if b in (2, 6, 10):                                              # tom pickup into the next section
+            for k, m in enumerate((50, 47, 45, 43)):
+                place(drums, tom(m, 0.35 + 0.1 * k), t0 + 3 * B + k * B / 4, pan=0.3 - 0.2 * k)
+    # transitions: on their downbeats
+    for s in E.SHOTS:
+        kind = s["tin"]
+        if kind in ("fold", "split", "open"):
+            mid = s["t0"] + E.TDUR[kind] / 2 / E.FPS
+            big = abs(mid - bar_t(3)) < 0.05 or abs(mid - bar_t(7)) < 0.05
+            place(fx, boom(0.9 if big else 0.55), mid)
+            place(drums, soft_cym(0.6 if big else 0.35), mid, pan=0.2)
+        elif kind == "cut":
+            root, v = CH[min(int((s["t0"] - OFF) // (4 * B)), len(CH) - 1)]
+            place(piano_, piano(v[-1] + 12, 1.5, 0.5), s["t0"], 1.0)
+    # logo: resolve to D
+    tL = bar_t(LOGO_BAR)
+    tail = E.TOTAL - tL + 0.5
+    place(fx, impact(0.6), tL)
+    place(fx, boom(0.9), tL)
+    place(drums, soft_cym(0.9), tL)
+    place(drums, felt_kick(1.0), tL)
+    for m in (50, 62, 66, 69, 74, 78):
+        place(piano_, piano(m, tail, 0.6), tL)
+    place(strs, strings((62, 66, 69, 74, 78), tail, 1.0, att=0.3), tL)
+    place(bass, warm_bass(38, tail, 1.0), tL)
+    place(piano_, piano(81, 3.0, 0.45), E.LOGO_HIT)
+    place(piano_, piano(86, 3.0, 0.4), E.LOGO_HIT + B / 2)
+    return piano_, strs, bass, drums, fx
 
 
 def main():
-    drums, music, lead, fx = build()
-    drums = reverb(drums, 0.5, 0.06)
-    drums = np.tanh(drums * 0.9) / 0.9
+    piano_, strs, bass, drums, fx = build()
+    piano_ = reverb(piano_, 2.4, 0.3)
+    strs = reverb(strs, 3.2, 0.38)
+    drums = reverb(drums, 0.9, 0.12)
+    fx = reverb(fx, 3.0, 0.25)
     t = np.arange(N) / SR
-    mix = drums * 0.55 + music * 0.85 + lead * 0.8 + fx * 0.7
-    mix = hp(mix, 25)
-    mix *= np.clip((E.TOTAL - t) / 0.8, 0, 1)[:, None]
+    mix = piano_ * 1.0 + strs * 1.0 + bass * 0.38 + drums * 0.55 + fx * 0.5
+    mix = hp(mix, 38, 3)
+    mix *= np.clip((E.TOTAL - t) / 1.0, 0, 1)[:, None]
     mix /= np.abs(mix).max()
-    mix = np.tanh(mix * 1.4) / np.tanh(1.4) * 0.9
+    mix = np.tanh(mix * 1.2) / np.tanh(1.2) * 0.9
     wavfile.write(sys.argv[1], SR, mix.astype(np.float32))
     print("wrote", sys.argv[1], round(E.TOTAL, 2))
 

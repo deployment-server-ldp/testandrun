@@ -91,8 +91,8 @@ def load(path):
 
 
 @lru_cache(maxsize=64)
-def count(name):
-    return len(os.listdir(os.path.join(WORK, "shots", name)))
+def count(d):
+    return len(os.listdir(os.path.join(WORK, d)))
 
 
 def correct(img, name):
@@ -107,7 +107,7 @@ def correct(img, name):
 
 def footage(sh, tl, zoom_extra=1.0, rot=0.0):
     i = sh["a"] + int(round(tl * FPS))
-    i = max(1, min(count(sh["name"]), i))
+    i = max(1, min(count(sh["dir"]), i))
     u = clamp(tl / sh["d"], -0.3, 1.3)
     e = eio(clamp(u)) * 0.5 + clamp(u) * 0.5
     (x0, y0, z0), (x1, y1, z1) = sh["cam"]
@@ -115,7 +115,7 @@ def footage(sh, tl, zoom_extra=1.0, rot=0.0):
     cw, ch = SW / z, SH / z
     bx = min(max(cx * SW - cw / 2, 0), SW - cw) if z >= 1 else cx * SW - cw / 2
     by = min(max(cy * SH - ch / 2, 0), SH - ch) if z >= 1 else cy * SH - ch / 2
-    src = load(os.path.join(WORK, "shots", sh["name"], f"{i:05d}.png"))
+    src = load(os.path.join(WORK, sh["dir"], f"{i:05d}.png"))
     if rot:
         src = src.rotate(rot, Image.BICUBIC, center=(cx * SW, cy * SH), fillcolor=(250, 250, 248))
     out = src.resize((W, H), Image.LANCZOS, box=(bx, by, bx + cw, by + ch))
@@ -207,7 +207,7 @@ def split(A, B, q):
     m2 = np.clip(r2 / 1.2 + 0.5, 0, 1)[..., None]
     out = B * (1 - m1) * (1 - m2) + a1 * m1 + a2 * m2
     if 0 < q < 1:
-        f = 1 - eic(prog(q, 0.75, 1.0))
+        f = (1 - eic(prog(q, 0.75, 1.0))) * eoc(prog(q, 0.0, 0.12))
         for r in (r1, r2):
             out = comp(out, np.clip((3.0 - np.abs(r)) / 1.0, 0, 1)[..., None] * f, RED)
     return out
@@ -216,18 +216,16 @@ def split(A, B, q):
 def transition(kind, A_fn, B_fn, k):
     n = max(1, E.TDUR[kind])
     q = prog(k, 0, n)
-    if kind == "punch":
-        return B_fn(1 + 0.04 * (1 - eoc(prog(k, 0, 5))), 0.0)
-    if kind == "cont":
+    if kind in ("cut", "cont"):
         return B_fn(1.0, 0.0)
     if q >= 1:
         return B_fn(1.0, 0.0)
-    B = B_fn(1.06 - 0.06 * eoc(q), 0.0)                             # incoming settles (parallax)
+    B = B_fn(1.05 - 0.05 * eoc(prog(q, 0.3, 1.0)), 0.0)             # incoming settles (parallax)
     if kind in ("fold", "open"):
         A = A_fn(1.0, 0.0) if kind == "fold" else np.broadcast_to(PAPER, (H, W, 3)).astype(np.float32)
         return fold(A, B, q)
     if kind == "split":
-        return split(A_fn(1.0 + 0.03 * eio(q), 0.0), B, q)
+        return split(A_fn(1.0 + 0.04 * eio(q), 0.0), B, q)
     return B
 
 
@@ -260,11 +258,11 @@ def spaced_text(d, x, y, text, f, track, fill):
 
 
 def rule_word(img, text, lx, yc, t, t_out, g, size=80, rule_h=118, direction=1, fnt=None, col=RED8, rule=True,
-              gap=26):
+              gap=26, slow=1.0):
     """red rule at lx; the word slides out of it (direction +1 = to the right, -1 = to the left)"""
     f = font(fnt or F_BLACK, size * SS)
-    qr = eoc(prog(t, 0.0, 0.16))
-    qt = eoc(prog(t, 0.08, 0.46))
+    qr = eoc(prog(t, 0.0, 0.30 * slow))
+    qt = eoc(prog(t, 0.15 * slow, 0.85 * slow))
     qo = eic(prog(g, t_out, t_out + 0.22)) if t_out is not None else 0.0
     qro = eic(prog(g, t_out + 0.12, t_out + 0.3)) if t_out is not None else 0.0
     vis = qt * (1 - qo)
@@ -299,15 +297,52 @@ def rule_word(img, text, lx, yc, t, t_out, g, size=80, rule_h=118, direction=1, 
     return put(img, arr, x0, int(yc - bh / 2))
 
 
+LAB_X, LAB_Y, LAB_SIZE, LAB_PAD, LAB_H = 64, int(H * 0.835), 62, 34, 110
+
+
+@lru_cache(maxsize=16)
+def label_art(text):
+    """white Black-weight text on a solid brand-red block (2x supersampled)"""
+    f = font(F_BLACK, LAB_SIZE * SS)
+    track = 2 * SS
+    tw = sum(f.getlength(c) for c in text) + (len(text) - 1) * track
+    bw = int(tw / SS + 2 * LAB_PAD)
+    T = Image.new("L", (bw * SS, LAB_H * SS), 0)
+    spaced_text(ImageDraw.Draw(T), LAB_PAD * SS, (LAB_H / 2 + LAB_SIZE * 0.36) * SS, text, f, track, 255)
+    return bw, np.asarray(T.resize((bw, LAB_H), Image.LANCZOS), np.float32)[..., None] / 255.0
+
+
+def tag(img, text, t, dur):
+    """red block wipes in from the left revealing the white word with it (the word eases up a few px);
+    at the end the block wipes off to the right, taking the word with it — the block is never empty"""
+    bw, T = label_art(text)
+    qi = eoc(prog(t, 0.0, 0.6))                       # block + word in
+    qb = eio(prog(t, dur - 0.45, dur))                # block + word out (to the right)
+    xl = int(round(bw * qb))
+    xr = int(round(bw * qi))
+    if xr - xl < 1:
+        return img
+    x0, y0 = LAB_X, LAB_Y - LAB_H // 2
+    reg = img[y0:y0 + LAB_H, x0:x0 + bw]
+    blk = np.zeros((LAB_H, bw, 1), np.float32)
+    blk[:, xl:xr] = 1.0
+    reg[:] = reg * (1 - 0.16 * blk)                   # soft lift so it separates from busy machinery
+    reg[:] = comp(reg, blk, RED)
+    dy = int(round((1 - eoc(prog(t, 0.0, 0.7))) * 18))
+    a = np.zeros_like(T)
+    a[dy:] = T[: LAB_H - dy]
+    reg[:] = comp(reg, a * blk, np.ones(3, np.float32))
+    img[y0:y0 + LAB_H, x0:x0 + bw] = reg
+    return img
+
+
 def label(img, g):
     for text, i0, i1 in E.GROUPS:
         first, last = E.SHOTS[i0], E.SHOTS[i1]
-        lead = {"fold": 0.34, "open": 0.45, "split": 0.26}.get(first["tin"], 0.08)
-        t_in = first["t0"] + lead
-        t_out = last["t0"] + last["d"] - 0.08
-        if not (t_in <= g < t_out + 0.4):
-            continue
-        img = rule_word(img, text, 70, H * 0.835, g - t_in, t_out, g)
+        t_in = first["t0"] + (E.TDUR[first["tin"]] / FPS * 0.55 if first["tin"] in ("fold", "split", "open") else 0.15)
+        t_end = last["t0"] + last["d"] - 0.04
+        if t_in <= g < t_end:
+            img = tag(img, text, g - t_in, t_end - t_in)
     return img
 
 
@@ -316,12 +351,12 @@ def end_logo(img, g):
         return img
     t = g - E.LOGO_IN
     yc = H * 0.42
-    img = rule_word(img, "GENERAL", W / 2 - 4, yc, t, None, g, size=86, rule_h=132, direction=-1, gap=26)
-    img = rule_word(img, "TOBACCO", W / 2 + 4, yc, t - 0.06, None, g, size=86, rule_h=132, direction=1, gap=26)
+    img = rule_word(img, "GENERAL", W / 2 - 4, yc, t, None, g, size=86, rule_h=132, direction=-1, gap=26, slow=1.4)
+    img = rule_word(img, "TOBACCO", W / 2 + 4, yc, t - 0.08, None, g, size=86, rule_h=132, direction=1, gap=26, slow=1.4)
     t2 = g - E.LOGO_HIT
     if t2 > 0:
         img = rule_word(img, "K A R A C H I", W / 2 - 150, yc + 150, t2, None, g, size=46, rule_h=0,
-                        direction=1, fnt=F_XB, rule=False, gap=10)
+                        direction=1, fnt=F_XB, rule=False, gap=10, slow=1.4)
     return img
 
 
@@ -334,7 +369,7 @@ def render_frame(fi):
     tl = t - sh["t0"]
     k = tl * FPS
     tin = sh["tin"]
-    if tin and (k < E.TDUR[tin] + 1 or tin == "punch" and k < 6):
+    if tin and k < E.TDUR[tin] + 1:
         prev = E.SHOTS[idx - 1] if idx > 0 else None
         A_fn = (lambda z, r: footage(prev, prev["d"] + tl, z, r)) if prev else None
         B_fn = lambda z, r: footage(sh, tl, z, r)
