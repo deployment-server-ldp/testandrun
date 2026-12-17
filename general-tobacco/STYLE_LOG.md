@@ -186,5 +186,22 @@ different (grade, typography motion, transitions, music genre, pacing).
   string pad, piano top line. Cube = snare fill into crash + sub + piano chord, whip = tom pickup into kick + crash,
   cut-ins = kick + snare; logo on snare roll + impact + chord.
 
-Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, neon/cyber night look with synthwave, paper-cut / editorial collage frames,
+## v11 — "FOLD & RULE" (2026-12-17)
+- Source: "Molins Mark 9.5 Cigarette Making Machine" (25.6 s, 720x1280, gimbal, 12 shots) — cut tobacco, made
+  cigarettes, drum, MOLINS badge, production floor, panel, filter hopper, paper bobbin, tray filler, trays, wide maker,
+  ready-tray rack. People kept.
+- Fixes: duplicated frames removed; vid.stab per shot, but kept the raw gimbal take wherever stabilising measured
+  more jerk (drum, badge, filler, wide, rack); per-shot neutral colour correction only; source's own defocus ending
+  slowed to 0.4x as the logo background; upscaled 720p→1080p LANCZOS once, bt709. All 12 shots shown. → 23.3 s.
+- Labels (bottom-left): a thin red rule draws in, the red word slides out from behind it with tracking closing;
+  exits by sliding back behind the rule: CUT TOBACCO, CIGARETTE MAKING, PRODUCTION FLOOR, FILTER FEED, PAPER FEED,
+  TRAY FILLING, CIGARETTE MAKER, READY TRAYS (badge + panel shots unlabelled — too short).
+- Transitions: 3D page-turn fold (right half turns over the spine in perspective, page shadow, thin red spine),
+  steep diagonal slice with the two halves sliding apart along the cut (red cut edges), beat cut-ins. Opens on a
+  paper-white page fold. End: GENERAL ← | → TOBACCO slide out of one central red rule, KARACHI under it; fade to white.
+- Music: 105 BPM F#-minor synthwave — 8th saw bass, 16th saw/pulse arpeggio, gated-reverb snare, analog pad,
+  vibrato saw lead. Fold = tom fill into gated snare + crash + sub, split = bright arp stab + crash, cut-in =
+  kick + snare; logo on snare roll + impact + F#m chord.
+
+Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
