@@ -211,5 +211,31 @@ different (grade, typography motion, transitions, music genre, pacing).
   warm bass, soft kick/shaker/clap building in 3 steps; each transition = chord change + low boom + soft cymbal on the
   downbeat, cuts = piano accent; logo resolves to D. (The synthwave score was rejected — avoid synthwave for this client.)
 
+## v12 — "SLAT & LENS" (2026-12-19)
+- Source: "Mark 9 Cigarette Making Machine | 5,000 Cigarettes Per Minute" (53.1 s, 720x1280, 20 shots, Orchid
+  footage — on screen General Tobacco Karachi only): cigarettes leaving the maker, tobacco poured into the case
+  tipper, tipper, floor, drum, HMI, long move over the maker (paper web → filter snake), cabinet, belt, long move
+  over the filter-tipping drums, catcher, finished cigarettes, tray filler, unloader, tray, loading, tray handled,
+  tray close-up, rack pushed, rack. People kept. Source order kept.
+- Fixes: source's own orange light-leak transition (~32 s) and fade to black removed; each shot written raw and
+  vid.stab-stabilised and the steadier picked by measured jerk (stabilised: pour, maker, tipping, catcher, cigs,
+  loading); short shots motion-interpolated slow-mo (0.45–0.85x) so each holds ≥ 1 beat; per-shot neutral colour
+  correction only; 720p→1080p LANCZOS once, bt709. → 56 s.
+- Pace (v11 lesson): 120 BPM, whole-bar sections, every transition 2 beats (1 s) centred on a downbeat; labels held
+  1.8–4.8 s.
+- Transitions: SLATS — five vertical slats turn in 3D one after another (outgoing shot on the front, incoming on
+  the back, soft-focus incoming shot behind, one thin red edge per slat; no white/black gaps). LENS — zoom-through
+  with zoom blur while a thin red lens ring opens from the centre. Hard cuts on beats inside sections.
+- Labels (bottom-left): slanted brand-red tab slides out, white Black-Italic letters rise into it one by one; leave
+  the same way: CIGARETTE MAKING, TOBACCO FEED, PRODUCTION FLOOR, CONTROL PANEL, PAPER FEED, FILTER FEED, FILTER
+  TIPPING, CIGARETTE OUTPUT, TRAY FILLING, TRAY LOADING, TRAY HANDLING, READY TRAYS. Kinetic count-up 0 → 5,000 / MIN
+  on the finished-cigarettes shot (from the client's title).
+- End: last shot slowed and pulled out of focus; GENERAL / TOBACCO rise letter by letter in red, slanted red bar
+  draws under, KARACHI; fade to white.
+- Music: 120 BPM E-minor melodic deep house (Em9–Cmaj9–G6/9–Dadd9) — off-beat Rhodes stabs, marimba motif, round
+  syncopated bass, soft four-on-the-floor, claps, off-beat hats, shaker, kick-pumped pad, Rhodes/marimba lead in the
+  last section; lighter groove over the long tipping move. Transition = chord change + soft crash + sub hit on the
+  downbeat; cuts = marimba accent; logo = impact + Em9, marimba sparkle on KARACHI.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
