@@ -6,9 +6,10 @@ import numpy as np, cv2
 from PIL import Image
 
 src, dst = sys.argv[1], sys.argv[2]
-im = Image.open(src)
-icc = im.info.get("icc_profile")
-a = np.asarray(im.convert("RGB")).astype(np.float32) / 255.0
+icc_src = sys.argv[3] if len(sys.argv) > 3 else src
+icc = Image.open(icc_src).info.get("icc_profile")
+raw = cv2.imread(src, cv2.IMREAD_UNCHANGED)[..., ::-1]
+a = raw.astype(np.float32) / (65535.0 if raw.dtype == np.uint16 else 255.0)
 
 def to_lin(x): return np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
 def to_srgb(x):
