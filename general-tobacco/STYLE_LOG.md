@@ -237,5 +237,31 @@ different (grade, typography motion, transitions, music genre, pacing).
   last section; lighter groove over the long tipping move. Transition = chord change + soft crash + sub hit on the
   downbeat; cuts = marimba accent; logo = impact + Em9, marimba sparkle on KARACHI.
 
+## v13 — "TEAR TAPE" (2026-12-22)
+- Source: "OEM Cigarette Manufacturing for Private Label Brands" (36.8 s, 720x1280, packing line, Royal Oak packs):
+  packer hopper, blank feed, liner reel, pack forming, folding turret, packs out, cello film reels, wrapping (star
+  wheel, guide, wrapped packs), cartoner, carton forming, cartons, transfer belts, carton sealing, cartons out,
+  hands checking a carton, case packing, finished cartons, stacked cases. People kept, source order kept.
+- Fixes: source's opening white flash, its dip to black inside the carton-sealing shot (cut out, hard cut on a
+  beat), the flash + fade to black at ~32.5 s and its own end card removed;
+  (duplicate frames were only in the end card); raw vs vid.stab picked per shot by measured jerk; short shots
+  motion-interpolated slow-mo (0.32–0.86x) so labels can be read; per-shot neutral colour correction (removes a
+  slight warm cast) only; 720p→1080p LANCZOS once, bt709. → 46.9 s.
+- Pace: 112.5 BPM (16 frames a beat), whole-bar sections, transitions 2 beats (1.07 s) centred on downbeats,
+  labels held 1.8–3.6 s.
+- Transitions (packaging theme): TEAR — a red tear tape runs across the middle, then the frame tears open along it
+  (top half lifts and tilts back in 3D, bottom half drops, half the tape on each torn edge) revealing the next shot
+  settling behind; PUSH — next shot pushes the current one up, the seam carried by the red tape. Hard cuts on beats.
+- Labels (bottom-left): red tape line runs in, unfolds open into a red band revealing the white word from its centre
+  line, folds shut, tape pulls away: CIGARETTE FEED, BLANK FEED, FOIL FEED, PACK FORMING, PACK OUTPUT, CELLO FILM,
+  CELLO WRAPPING, CARTONING, CARTON FORMING, CARTON TRANSFER, CARTON SEALING, CARTON OUTPUT, QUALITY CHECK, CASE
+  PACKING, PRIVATE LABEL (on the finished cartons — from the client's title).
+- End: stacked cases slowed and defocused; one tape line runs across the middle, GENERAL rises out of it, TOBACCO
+  drops out of it, KARACHI below; fade to white.
+- Music: 112.5 BPM G-major stomp-and-clap acoustic pop (G–D/F#–Em7–Cadd9) — finger-picked then strummed
+  Karplus-Strong guitar, stomps, layered claps, tambourine, glockenspiel hook, warm bass, felt piano; breath at the
+  carton transfer. Transition = big stomp + clap + soft crash + glock note on the downbeat; cuts = glock accent;
+  logo = final G strum + piano on an impact.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
