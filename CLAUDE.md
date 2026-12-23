@@ -49,3 +49,9 @@ Analyse footage and identify product -> select shots and sequence -> set creativ
 and music -> edit -> typography, branding, transitions, grade, sound -> closing screen ->
 export. Check the rendered file (frames and audio) before calling it finished. Ask for
 missing important assets instead of inventing them.
+
+## Brand assets (`brand/`)
+- `logo-original.webp`: owner's file, untouched. `logo-transparent.png`: emblem + name, for
+  reels. `logo-full-transparent.png`: whole lockup with tagline and contact line.
+- Logo has dark blue: place it on light backgrounds. Font: Montserrat (`brand/fonts`, OFL).
+- `end-screen.html` / `end-screen.png`: 1080x1920 closing screen (animate it in reels).
