@@ -1,4 +1,4 @@
-"""Original luxury-style instrumental + sound design. 100 BPM, 8 bars = 19.2 s. usage: music.py out.wav"""
+"""Original luxury-style instrumental + sound design. 100 BPM, 8 bars = 19.2 s. usage: music.py out.wav [variant 1|2]"""
 import sys, numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 from scipy.io import wavfile
@@ -13,7 +13,10 @@ def put(bus,t,x,g=1,pan=0):
 tt=lambda d:np.arange(int(d*SR))/SR
 pad,pl,dr,bs,fx=[np.zeros((N,2)) for _ in range(5)]
 ch=[[57,64,67,71,72],[53,60,64,67,72],[48,55,64,67,71],[55,62,66,69,71]]   # Am9 Fmaj9 Cmaj7 Gmaj9
+V=int(sys.argv[2]) if len(sys.argv)>2 else 1
 prog=[0,1,2,3,0,1,2,2]; root=[33,29,36,31]
+if V==2:   # warmer: Dbmaj9 Bbm9 Gbmaj9 Ab6/9
+    ch=[[56,60,63,65,68],[53,56,60,61,65],[53,56,58,61,65],[55,58,60,63,65]]; root=[37,34,30,32]; prog=[0,1,2,3,0,1,2,0]
 for b,c in enumerate(prog):
     d=BAR+1.2; t=tt(d); env=np.clip(t/.5,0,1)*np.clip((d-t)/1.2,0,1)
     for j,m in enumerate(ch[c]):
@@ -23,7 +26,7 @@ for b,c in enumerate(prog):
         for k,s in enumerate([0,.75*2,2.5]):
             t=tt(.9 if k else 1.3); x=np.tanh(1.5*np.sin(2*np.pi*f(root[c])*t)+.35*np.sin(4*np.pi*f(root[c])*t))*np.exp(-t*2.6)*np.clip(t/.008,0,1)
             if b>0: put(bs,b*BAR+s*B,x,.34)
-    pat=[0,2,4,3,1,4,2,3]
+    pat=[0,2,4,3,1,4,2,3] if V==1 else [4,2,3,1,4,0,3,2]
     for k in range(8):
         if b==7 and k>0: break
         m=ch[c][pat[k]]+12; t=tt(1.4)
@@ -53,7 +56,7 @@ def boom(d=2.2):
 for t0,d,g,p in[(2.4,.9,.5,-.3),(7.2,.9,.5,.3),(12,.8,.42,-.3),(14.4,1.3,.55,0)]: put(fx,t0-d*.6,whoosh(d,.6,350,5000),g,p)
 for t0 in(4.8,6,9.6,10.8): put(fx,t0-.2,whoosh(.36,.55,900,6000),.2,.2)
 for t0,g in((0,.5),(2.4,.45),(7.2,.35),(14.4,.7)): put(fx,t0,boom(),g)
-for k,m in enumerate([76,79,83,88]):   # logo reveal chime
+for k,m in enumerate([76,79,83,88] if V==1 else [77,80,84,89]):   # logo reveal chime
     t=tt(2.6); put(fx,14.55+k*.09,sum(np.sin(2*np.pi*f(m)*h*t)*np.exp(-t*(1.7+h))/h**1.5 for h in(1,2.01,3.02)),.085,(-1)**k*.4)
 pad=filt(pad,2600,'low')*duck[:,None]; bs*=duck[:,None]
 t=tt(2.6); ir=np.stack([filt(rng.normal(size=len(t)),[250,6500],'band') for _ in'LR'],1)*np.exp(-t*2.5)[:,None]; ir/=np.sqrt((ir**2).sum(0))

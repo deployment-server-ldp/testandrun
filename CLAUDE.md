@@ -56,9 +56,13 @@ missing important assets instead of inventing them.
 - Logo has dark blue: place it on light backgrounds. Font: Montserrat (`brand/fonts`, OFL).
 - `end-screen.html` / `end-screen.png`: 1080x1920 closing screen (animate it in reels).
 
-## Making a reel (see `reels/01-bathroom/`)
-1. `python3 tools/music.py music.wav` (original music, 100 BPM; cuts sit on 0.6 s beats)
+## Logo in every reel (owner's instruction)
+Logo stays top-left through the whole video, then grows into the closing-screen logo.
+
+## Making a reel (copy `reels/02-marble-bathroom/`)
+1. `python3 tools/music.py music.wav [1|2]` (original music, 100 BPM; cuts sit on 0.6 s beats)
 2. `node tools/layers.js reels/<n>/text.html <layers-dir>` (text + closing-screen PNGs)
-3. `python3 reels/<n>/edit.py src.mp4 <layers-dir> music.wav out.mp4 [preview,times]`
-   Preview stills first (seconds), then the full render (about 2 min, parallel).
-Needs numpy, scipy, opencv-python-headless. MP4s are not in git: send them to the owner.
+3. `python3 tools/reel.py reels/<n>/config.py src.mp4 <layers-dir> music.wav out.mp4 [preview,times]`
+   Preview stills first (seconds), then the full render (about 2 min; run it in the background).
+Run from the repo root. Needs numpy, scipy, opencv-python-headless. MP4s are not in git: send
+them to the owner. Reel 01 has its own older `edit.py` without the corner logo.
