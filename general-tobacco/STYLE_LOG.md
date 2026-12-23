@@ -263,5 +263,31 @@ different (grade, typography motion, transitions, music genre, pacing).
   carton transfer. Transition = big stomp + clap + soft crash + glock note on the downbeat; cuts = glock accent;
   logo = final G strum + piano on an impact.
 
+## v14 — "DRUM & FLUTE" (2026-12-23)
+- Source: "Molins Mark 9.5 | High-Speed Cigarette Making Machine" (51.4 s, 720x1280): walk round the maker, hopper +
+  tobacco poured in, paper bobbin, paper over the rollers, glue nozzles, rod knife + fluted drums, operator loading
+  filter rods, tipping-paper reel, tipping drums, cigarettes out, mass flow, tray filler, empty tray in, full trays.
+  People kept, source order kept.
+- Fixes: source's half-second opening whip, its dip to black at ~4 s, its fade + white end card left out; walk-round
+  split at its whip pan, stabilised where it measured steadier; short shots motion-interpolated slow-mo (0.5–0.9x);
+  outgoing shot holds its last frame for the 2nd half of a transition (less slow-mo needed); per-shot neutral
+  correction only (slight warm cast out). → 57.6 s.
+- Pace: 100 BPM (18 frames a beat), whole-bar sections, transitions 2 beats (1.2 s) centred on downbeats, labels
+  1.8–4.8 s, label enters on the downbeat.
+- Transitions (the maker's fluted drums): DRUM — 3D cube roll about the horizontal axis, shot turns up and away while
+  the next rolls in from below, red line on the shared edge, soft-blurred next shot fills the gaps (never dark);
+  FLUTE — five horizontal flutes slide off left one after another (stepped wipe), red trailing edges, next shot
+  settles behind. Opening = flutes of paper white. Hard cuts on beats.
+- Labels (bottom-left): red rod (capsule) rolls out and the white word rolls onto it letter by letter like a drum
+  counter; rolls off left-to-right with the rod collapsing behind the letters (never empty): MARK 9.5, TOBACCO FEED,
+  PAPER BOBBIN, PAPER FEED, GLUING, ROD CUTTING, FILTER FEED, TIPPING PAPER, FILTER TIPPING, CIGARETTE OUTPUT,
+  TRAY FILLING, TRAY LOADING, FULL TRAYS, HIGH SPEED.
+- End: full tray slowed + defocused; big red rod grows from the centre with GENERAL TOBACCO rolling on, KARACHI
+  rolling on below with a paper halo; fade to white.
+- Music: 100 BPM cinematic funk in D Dorian (Dm9–Dm9–G9–Bbmaj7/C9): kick/snare + ghost notes, 16th hats, octave
+  bass, off-beat Rhodes, muted guitar chops, brass answers, strings; two-bar breath at the cigarette output.
+  Transition = tom pickup → brass stab + kick + crash + sub on the downbeat; cuts = guitar chop + open hat; logo =
+  held brass/string Dm9 on an impact.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
