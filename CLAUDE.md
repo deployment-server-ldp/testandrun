@@ -55,3 +55,10 @@ missing important assets instead of inventing them.
   reels. `logo-full-transparent.png`: whole lockup with tagline and contact line.
 - Logo has dark blue: place it on light backgrounds. Font: Montserrat (`brand/fonts`, OFL).
 - `end-screen.html` / `end-screen.png`: 1080x1920 closing screen (animate it in reels).
+
+## Making a reel (see `reels/01-bathroom/`)
+1. `python3 tools/music.py music.wav` (original music, 100 BPM; cuts sit on 0.6 s beats)
+2. `node tools/layers.js reels/<n>/text.html <layers-dir>` (text + closing-screen PNGs)
+3. `python3 reels/<n>/edit.py src.mp4 <layers-dir> music.wav out.mp4 [preview,times]`
+   Preview stills first (seconds), then the full render (about 2 min, parallel).
+Needs numpy, scipy, opencv-python-headless. MP4s are not in git: send them to the owner.
