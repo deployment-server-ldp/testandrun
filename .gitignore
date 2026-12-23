@@ -1,0 +1,6 @@
+# Raw footage and renders stay out of git
+*.mp4
+*.mov
+*.MP4
+*.MOV
+*.wav
