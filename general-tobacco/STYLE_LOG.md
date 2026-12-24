@@ -289,5 +289,29 @@ different (grade, typography motion, transitions, music genre, pacing).
   Transition = tom pickup → brass stab + kick + crash + sub on the downbeat; cuts = guitar chop + open hat; logo =
   held brass/string Dm9 on an impact.
 
+## v15 — "GLASS & GRID" (2026-12-24)
+- Source: "5,500 Cig. Per Minute | Mark 9.5 Cig. Making Machine with Max 70" (22.8 s, 720x1280, bright cream hall):
+  tipped cigarettes on the Max drum, the hall, control panel, rod detail, transfer wheel, filter hopper + drums, tray
+  filler, mass flow, empty tray, tray filling, full tray out. Brief this time: REMOVE people.
+- People removed: the operator shot (also carried a sister-company name on his shirt) and the glass-door chute shot
+  (a person walking is reflected in the glass the whole time) left out; mass-flow shot framed low (zoom 1.3,
+  bottom-anchored) to lose a blurred figure behind the glass at the top. Rest: per-shot neutral correction only,
+  slow-mo 0.36–0.83x where needed, outgoing shot holds its last frame for a transition's 2nd half. → 29.3 s.
+- Pace: 90 BPM (20 frames a beat), whole-bar sections, transitions 2 beats (1.33 s) centred on downbeats.
+- Transitions: GRID — 3x5 cards flip over in 3D one after another, diagonally from top-left, next shot on their
+  backs (soft-blurred next shot behind, never dark); GLASS — slanted frosted-glass pane sweeps right→left, current
+  shot drifts left ahead of it, next settles from the right (parallax), white highlight on the leading edge, one
+  thin red line on the trailing edge. Opening = glass pane over paper white. Hard cuts on beats.
+- Labels (bottom-left): numbered steps — red square with 01..08 pops in, a frosted-glass plate with the red name
+  slides out of it (red base line), slides back in to leave: FILTER TIPPING, MAKING LINE, CONTROL PANEL, ROD MAKING,
+  FILTER FEED, TRAY FILLER, TRAY FILLING, FULL TRAY. Counter: frosted card 0 → 5,500 CIGARETTES / MIN (tabular
+  digits) over the mass flow.
+- End: full tray slowed + defocused; frosted card rises in, GENERAL / TOBACCO revealed by a soft sweep, red rule,
+  KARACHI; fade to white.
+- Music: 90 BPM cinematic orchestral pulse, E minor (Em–C–G–D): spiccato string ostinato in 16ths, felt piano
+  motif, pad strings, half-time kick + deep clap, ensemble toms, brass; fullest under the counter. Transition = tom
+  pickup → boom + brass + string hit + soft crash on the downbeat; cuts = piano note; logo = Em(add9) on an impact.
+  Mux: alimiter (0.5) before the two-pass loudnorm so the true peak stays under -0.5 dB.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
