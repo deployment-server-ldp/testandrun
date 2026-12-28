@@ -313,5 +313,30 @@ different (grade, typography motion, transitions, music genre, pacing).
   pickup → boom + brass + string hit + soft crash on the downbeat; cuts = piano note; logo = Em(add9) on an impact.
   Mux: alimiter (0.5) before the two-pass loudnorm so the true peak stays under -0.5 dB.
 
+## v16 — "FOCUS & STACK" (2026-12-28)
+- Source: "8,000 Cigarette Per Minute | Protos 80 ER Cigarette Making Machine" (27.4 s, 720x1280, bright hall):
+  catcher, tipped cigarettes on the belt, feed window, paper-reel holders, buttons + touch screens, the maker with a
+  tray on top, filter hopper, transfer drum, side of the maker, tipped cigarettes close up, tray filler, tray filling,
+  the hall. Brief: REMOVE people.
+- People removed: operator lifting a tray (234-264, sister-company name on his shirt), the man carrying the tray and
+  his hands (626-708, incl. the source's dissolve to him) left out; filter-hopper shot framed high (zoom 1.3,
+  top-anchored) to lose a gloved hand at the bottom. Also out: blurred dissolve 458-505, orange light-leak flash,
+  fade to black. Per-shot neutral correction only; slow-mo 0.36–0.92x. → 37.3 s.
+- Pace: 90 BPM edit grid (20 frames a beat) under a 180 BPM score; transitions 2 beats (1.33 s) on downbeats.
+- Transitions: FOCUS — rack focus: shot pushes in and blurs out, next blurs into focus, four red focus brackets
+  close from the frame corners and lock on the centre (opening = focus out of paper white); STACK — shot drops back
+  into depth tilting away (rounded corners), next rides up in front as a card with a thin red top edge and settles.
+- Labels (bottom-left, no box): red letters with a paper halo come into focus one by one (blur + scale → sharp)
+  inside red corner brackets that snap shut; defocus right-to-left and the brackets open to leave: FILTER TIPPING,
+  TOBACCO FEED, PAPER REELS, CONTROL PANEL, PROTOS 80 ER, FILTER FEED, CIGARETTE TRANSFER, MASS FLOW, TRAY FILLING.
+  Counter: 0 → 8,000 CIGARETTES / MIN in focus brackets over the tipped-cigarette close up.
+- End: hall slowed + defocused; brackets lock on the centre, GENERAL / TOBACCO focus in, KARACHI; fade to white.
+- Music: liquid drum & bass, 180 BPM, F minor (Fm9–Dbmaj7–Ebadd9–Cm7): two-step break, ghost snares, hats +
+  shaker, sub + soft reese, pads, Rhodes, felt-piano melody; builds intro → half-time → full break → fullest under
+  the counter. Transition = half-beat snare roll → crash + sub drop + string hit on the downbeat; cuts = Rhodes
+  note; logo = Fm9 on an impact. Mux: alimiter 0.5 then two-pass loudnorm.
+- Housekeeping: old versions' scratch frames (v2–v15) deleted from the scratchpad when the disk filled up; finished
+  videos stay in output/, scripts in git.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
