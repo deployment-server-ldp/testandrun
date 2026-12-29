@@ -338,5 +338,26 @@ different (grade, typography motion, transitions, music genre, pacing).
 - Housekeeping: old versions' scratch frames (v2–v15) deleted from the scratchpad when the disk filled up; finished
   videos stay in output/, scripts in git.
 
+## v17 — "STRETCH & LOUPE" (2026-12-29)
+- Source: "Cigarette Making Machine" (76.1 s, 1440x2560 HEVC, four long handheld takes): operator threading paper,
+  paper path / rod-forming section, filter hopper, tipping rollers + drums, transfer drum close up, pan down to the
+  output, cigarettes on the conveyor, the curve, mass-flow chute behind glass, delivery. Brief: KEEP people (the
+  operator opens the film). Shots cut at 1080x1920 (Lanczos) — first full-HD prep; real speed except the opening
+  (0.82x) and the end; long repeats of the drum and conveyor trimmed; curve shot stabilised. → 46.9 s.
+- Pace: 112.5 BPM (16 frames a beat), whole-bar sections, transitions 2 beats (1.07 s) centred on downbeats.
+- Transitions: STRETCH — slit-scan wave (up / down / up): rows at the wave front smear like a pulled sheet, next
+  shot follows, thin red hairline on the front (opening = stretch out of paper white). LOUPE — round glass loupe with
+  red rim + white highlight glides in from lower right magnifying the next shot (dome refraction), then opens to fill.
+- Labels (bottom-left): red bar stretches up, paper plate stretches out with elastic overshoot, red word drawn as an
+  outline left→right then each letter fills from the bottom; plate retracts to leave: PAPER FEED, ROD FORMING,
+  FILTER HOPPER, FILTER TIPPING, DRUM TRANSFER, CIGARETTE OUTPUT, CONVEYOR, MASS FLOW, DELIVERY. No counter (no figure
+  in the client's title).
+- End: delivery slowed + softened; centred plate stretches open, GENERAL / TOBACCO outline-and-fill, red rule,
+  KARACHI; fade to white.
+- Music: 112.5 BPM amapiano-style deep groove, G minor (Gm9–Ebmaj9–Cm9–Bbmaj7): pitched log-drum bass, felt
+  four-on-the-floor, soft claps on 2/4, 16th shakers, off-beat Rhodes stabs, piano top line, string pads.
+  Transition = three rising log-drum notes → crash + sub hit + string chord on the downbeat; cuts = marimba note;
+  logo = held Gm9 + piano arpeggio.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
