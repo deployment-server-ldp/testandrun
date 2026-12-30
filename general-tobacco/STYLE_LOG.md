@@ -359,5 +359,25 @@ different (grade, typography motion, transitions, music genre, pacing).
   Transition = three rising log-drum notes → crash + sub hit + string chord on the downbeat; cuts = marimba note;
   logo = held Gm9 + piano arpeggio.
 
+## v18 — "PRINT & PANEL" (2026-12-30)
+- Source: "Cigarette Pack Boxing" (34.7 s, 720x1280): red cartons folded around the packs, flap gluing, carton
+  blank magazine, discharge, inclined conveyor, press rollers, boxing station, finished cartons. Brief: KEEP people
+  (none appear). Out: the source's own end card + its dark frame. De-stuttered (52 repeated frames), six shots
+  stabilised, slow-mo 0.69–0.95x. → 32.0 s.
+- Pace: 120 BPM (15 frames a beat), whole-bar sections, transitions 2 beats (1.0 s) centred on downbeats.
+- Transitions: COLLAGE — shot shrinks into a white-bordered print and tilts away on a soft paper background, next
+  print drops in from the upper right, straightens and grows until its border leaves the frame. SPLIT — three
+  vertical panels of the next shot slide in one after another, alternately from top and bottom, picture moving
+  slower than its panel (parallax), red leading edges (opening = split out of paper white).
+- Labels (bottom-left): white sticker with red hairline border and red letters slaps on (drops tilted, settles at
+  -2.5° with a small bounce, soft shadow), peels off to leave: CARTON FOLDING, FLAP GLUING, CARTON BLANKS, CARTON
+  OUTPUT, CONVEYOR, PACK BOXING, FINISHED CARTONS.
+- End: finished cartons slowed + softened; big centred sticker GENERAL / TOBACCO slaps on, KARACHI sticker below;
+  fade to white.
+- Music: 120 BPM electro-swing, Bb major (Bbmaj7–Gm7–Cm7–F7): swung 8ths, walking upright bass, soft
+  four-on-the-floor, claps 2/4, swung hats + shaker, Charleston piano, muted-brass answers, brass melody.
+  Transition = swung two-note brass pickup → brass shout chord + crash + sub on the downbeat; cuts = high piano
+  note; logo = Bb6/9 brass chord + piano run.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
