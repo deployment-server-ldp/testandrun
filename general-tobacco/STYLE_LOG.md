@@ -379,5 +379,24 @@ different (grade, typography motion, transitions, music genre, pacing).
   Transition = swung two-note brass pickup → brass shout chord + crash + sub on the downbeat; cuts = high piano
   note; logo = Bb6/9 brass chord + piano run.
 
+## v19 — "RIPPLE & ECHO" (2027-01-01)
+- Source: "Cigarette Making Process" (13.3 s, 720x1280 VP9, nine short locked-off shots): tipping drum, tipped
+  cigarettes on the output lanes, gear drive, tipping-paper drum, tobacco feed, air-pressure gauges, drum unit,
+  maker front with tray, full tray. Brief: KEEP people (none appear). Out: fade to black at the end. De-stuttered,
+  two handheld shots stabilised, slow-mo 0.31–0.8x so every label holds ≥1.8 s. → 22.0 s.
+- Pace: 120 BPM (15 frames a beat), one bar per shot, transitions 2 beats (1.0 s) centred on downbeats.
+- Transitions: RIPPLE — ring wave spreads from the centre with the next shot inside, glassy refracting crest +
+  damped trailing ripples, thin red line on the crest (opening = ripple out of paper white). ECHO — the shot flies
+  away into depth leaving four fading echo frames with paper hairline borders while the next one settles from a
+  slight push.
+- Labels (bottom-left, no box): red letters with a paper outline + soft shadow drop in one by one from above with a
+  gravity bounce, fall out of the frame to leave: FILTER TIPPING, CIGARETTE OUTPUT, GEAR DRIVE, TIPPING PAPER, TOBACCO
+  FEED, AIR PRESSURE, CIGARETTE MAKER, TRAY FILLING.
+- End: tray slowed + softened; GENERAL drops in, TOBACCO rises in from below, red rule draws, KARACHI; fade to white.
+- Music: 120 BPM cinematic bossa nova, D major (Dmaj9–Bm9–Em9–A7sus4): Karplus-Strong nylon guitar in the bossa
+  pattern with thumb bass, upright-style bass, rim clave, shaker, brushed hats, soft kick 1/3, Rhodes, felt-piano
+  melody + strings in the full part. Transition = rising guitar strum → soft crash + sub hit + string chord on the
+  downbeat; cuts = high piano note; logo = Dmaj9 strum + piano arpeggio.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
