@@ -398,5 +398,12 @@ different (grade, typography motion, transitions, music genre, pacing).
   melody + strings in the full part. Transition = rising guitar strum → soft crash + sub hit + string chord on the
   downbeat; cuts = high piano note; logo = Dmaj9 strum + piano arpeggio.
 
+## v20 — HEX & HINGE (cigarette making process, YouTube 1920x1080)
+- Source: 73.7 s pre-cut montage (43 shots, 1920x1088 @ ~49.3 fps) -> cropped to 1920x1080, 30 fps by motion interpolation. People kept. A blurred brown-carton pass in the case packing left out. Colours only corrected.
+- Transitions: HEX — a honeycomb of hexagon cells opens in a wave from one side with thin red rims (the cigarette-end honeycomb); HINGE — the shot swings away in 3D like a machine door on its hinge, red line on the free edge. Both 2 beats, centred on bar downbeats; hard cuts on beats inside a process.
+- Type: bottom-left red hex badge spins in, a paper tab with hex-angled ends slides out, the red process name slides in letter by letter (14 processes). Logo: big red hex outline draws, GENERAL TOBACCO tab, KARACHI tab; ends on white.
+- Music: UK-garage 2-step, 128.57 BPM, C minor (Cm9-Abmaj7-Fm9-G7sus4): skippy kick, clap 2/4 + ghost snares, shuffled hats, syncopated sub, Rhodes stabs, strings, pluck melody; clap-skip pickup + crash + sub + chord on every process change. No whooshes.
+- 76.5 s, -13.9 LUFS, peak -2.1 dBFS, darkest frame 70.7.
+
 Ideas not yet used (for next versions): lo-fi analog VHS-to-4K reveal, paper-cut / editorial collage frames,
 split-screen speed-ramp montage, lo-fi hip-hop, ambient piano + glitch, warm golden-hour film look with 16mm gate weave.
